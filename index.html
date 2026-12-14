@@ -1,2611 +1,1034 @@
 <!DOCTYPE html>
-
 <html lang="pl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Kalkulator wynagrodzeń UoP 2027 dla pracownika i pracodawcy z Ulgą na powrót (PIT-0), autem służbowym, limitem 30× ZUS 300 990 zł oraz progami 0%, 12% i 32%.">
-
+<meta name="description" content="Kalkulator wynagrodzeń UoP 2027 dla pracownika i pracodawcy z Ulgą na powrót (PIT-0), autem służbowym, limitem 30x ZUS 300 990 zł oraz progami 0%, 12% i 32%.">
 <title>Kalkulator Wynagrodzeń UoP 2027 – Pracownik i Pracodawca</title>
-
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300105C'/%3E%3Crect x='16' y='14' width='32' height='36' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cline x1='22' y1='23' x2='42' y2='23' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='33' r='2.8' fill='%234ADE80'/%3E%3Ccircle cx='32' cy='33' r='2.8' fill='%23FACC15'/%3E%3Ccircle cx='40' cy='33' r='2.8' fill='%23F87171'/%3E%3Ccircle cx='24' cy='42' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='42' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='42' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E">
-
 <style>
-
 :root{--blue:#0014AA;--navy:#00105C;--sky:#0057B8;--bg:#EAEEF4;--white:#FFFFFF;--surface:#F6F8FC;--border:#D2DCE8;--border-soft:#E4EBF3;--text:#162032;--muted:#506075;--pit0-bg:#DCFCE7;--pit0-soft:#F0FDF4;--pit0-border:#86EFAC;--pit0-text:#14532D;--pit12-bg:#FEF9C3;--pit12-soft:#FEFCE8;--pit12-border:#FDE047;--pit12-text:#713F12;--pit32-bg:#FEE2E2;--pit32-soft:#FEF2F2;--pit32-border:#FCA5A5;--pit32-text:#7F1D1D;--green:#147A4B;--green-bg:#E6F7EE;--red:#C92A2A;--red-bg:#FFF1F1;--radius:12px;--shadow:0 2px 10px rgba(0,16,92,0.06)}
-
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh;display:flex;flex-direction:column;padding-bottom:48px}
-
 .tnum{font-variant-numeric:tabular-nums}
-
 .topbar{background:var(--navy);color:#fff;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 3px 14px rgba(0,16,92,0.22);border-bottom:2px solid var(--blue)}
-
 .topbar-left,.topbar-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-
 .brand-badge{width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.26);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-
 .brand-title{font-size:17px;font-weight:700;letter-spacing:-0.01em;line-height:1.2}
-
 .brand-sub{font-size:12px;color:rgba(255,255,255,0.75)}
-
 .tabs-wrap{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:8px;padding:3px;gap:3px}
-
 .tab-btn{background:transparent;color:rgba(255,255,255,0.85);border:none;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s ease;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-
 .tab-btn:hover{color:#fff;background:rgba(255,255,255,0.08)}
-
 .tab-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,0.18)}
-
 .btn{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.24);padding:7px 12px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.15s ease;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-
 .btn:hover{background:rgba(255,255,255,0.24)}
-
 .btn-light{background:var(--white);color:var(--text);border:1px solid var(--border);padding:6px 11px;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.15s ease}
-
 .btn-light:hover{background:var(--surface);border-color:#B6C6D9}
-
 .container{width:100%;max-width:1260px;margin:20px auto 0;padding:0 18px;display:flex;flex-direction:column;gap:18px}
-
 .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
-
 .card-flush{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-
 .section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-
 .section-title{font-size:15.5px;font-weight:700;color:var(--text)}
-
 .section-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-
 .params-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
 .checks-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-
 .check-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text);cursor:pointer;user-select:none}
-
 .check-pill input{width:15px;height:15px;accent-color:var(--blue);cursor:pointer}
-
 .check-pill.pit0-pill{background:var(--pit0-soft);border-color:var(--pit0-border);color:var(--pit0-text)}
-
 .check-pill.pit0-pill input{accent-color:var(--green)}
-
 .legend-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
-
 .legend-label{color:var(--muted);font-weight:600;margin-right:2px}
-
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;font-size:11.5px;font-weight:700;border:1px solid transparent;white-space:nowrap}
-
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-
 .pill-0{background:var(--pit0-bg);color:var(--pit0-text);border-color:var(--pit0-border)}
-
 .pill-12{background:var(--pit12-bg);color:var(--pit12-text);border-color:var(--pit12-border)}
-
 .pill-32{background:var(--pit32-bg);color:var(--pit32-text);border-color:var(--pit32-border)}
-
 .pill-zus{background:#E8EEFF;color:var(--navy);border-color:#BFCBF5}
-
 .advanced-grid{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-soft);display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-
 .hidden{display:none!important}
-
 .field-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
-
 .input,.select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #C2D0E0;background:var(--white);color:var(--text);font-size:13.5px;font-family:inherit;outline:none;transition:border-color 0.15s,box-shadow 0.15s}
-
 .input:focus,.select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(0,87,184,0.14)}
-
 .info-box{background:var(--surface);border:1px solid var(--border-soft);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;justify-content:center}
-
 .info-box strong{color:var(--text)}
-
 .delta-banner{background:linear-gradient(110deg,var(--navy) 0%,var(--blue) 58%,var(--sky) 100%);color:#fff;border-radius:var(--radius);padding:18px 22px;box-shadow:0 4px 16px rgba(0,16,92,0.18);display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px;align-items:center}
-
 .delta-col{padding-left:18px;border-left:1px solid rgba(255,255,255,0.22)}
-
 .delta-col:first-child{padding-left:0;border-left:none}
-
 .delta-kicker{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:rgba(255,255,255,0.78)}
-
 .delta-big{font-size:27px;font-weight:800;margin-top:3px;line-height:1.15}
-
 .delta-med{font-size:21px;font-weight:700;margin-top:3px;line-height:1.2}
-
 .delta-sub{font-size:12px;color:rgba(255,255,255,0.85);margin-top:4px}
-
 .delta-note{font-size:13px;color:rgba(255,255,255,0.92);line-height:1.45}
-
 .inputs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-
 .input-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-
 .input-card.highlight{border:2px solid var(--sky);background:#FDFEFF}
-
 .card-top-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
 .tag{display:inline-block;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em}
-
 .tag-slate{background:#E3EAF2;color:#2E3C50}
-
 .tag-blue{background:var(--navy);color:#fff}
-
 .tag-diff{background:#E8EEFF;color:var(--blue);font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px}
-
 .tag-diff.neg{background:var(--red-bg);color:var(--red)}
-
 .link-btn{background:none;border:none;color:var(--sky);font-size:12px;font-weight:600;cursor:pointer}
-
 .link-btn:hover{text-decoration:underline}
-
 .quick-btns{display:flex;gap:4px}
-
 .quick-btn{background:#EEF3FF;color:var(--blue);border:1px solid #C8D6FA;border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all 0.12s}
-
 .quick-btn:hover{background:#DCE7FF}
-
 .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
 .currency-wrap{position:relative}
-
 .currency-wrap .input{padding-right:34px;font-size:17px;font-weight:800}
-
 .currency-unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--muted);pointer-events:none}
-
 .hint-box{background:var(--surface);border:1px solid var(--border-soft);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--muted)}
-
 .slider-wrap input[type='range']{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:99px;background:#D5DFEC;outline:none}
-
 .slider-wrap input[type='range']::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:21px;height:21px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,20,170,0.4);cursor:pointer}
-
 .slider-wrap input[type='range']::-moz-range-thumb{width:21px;height:21px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,20,170,0.4);cursor:pointer}
-
 .slider-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:4px}
-
 .timeline-scroll{overflow-x:auto;padding-bottom:4px}
-
 .timeline-inner{min-width:720px;display:flex;flex-direction:column;gap:10px}
-
 .grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
-
 .m-head-btn{background:transparent;border:none;padding:5px 2px;border-radius:6px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;text-align:center;transition:all 0.12s}
-
 .m-head-btn:hover{background:#E8EEF6;color:var(--text)}
-
 .m-head-btn.active{background:var(--navy);color:#fff}
-
 .timeline-band{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px}
-
 .timeline-band.is-new{background:#F3F7FF;border:2px solid #9EB8F2}
-
 .band-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
 .band-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-
 .band-gross{font-size:14px;font-weight:800;color:var(--text)}
-
 .band-sub{font-size:12px;color:var(--muted)}
-
 .band-badges{display:flex;flex-wrap:wrap;gap:5px}
-
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 3px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:transform 0.12s,box-shadow 0.12s,filter 0.12s;font-family:inherit}
-
 .tile:hover{filter:brightness(0.96)}
-
 .tile.selected{outline:2px solid var(--navy);outline-offset:1px;transform:scale(1.03);z-index:2;box-shadow:0 2px 6px rgba(0,16,92,0.2)}
-
 .tile-pct{font-size:11.5px;font-weight:800;line-height:1}
-
 .tile-val{font-size:10.5px;font-weight:600;margin-top:4px;line-height:1;opacity:0.88}
-
 .b-0{background:var(--pit0-bg);border-color:var(--pit0-border);color:var(--pit0-text)}
-
 .b-12{background:var(--pit12-bg);border-color:var(--pit12-border);color:var(--pit12-text)}
-
 .b-32{background:var(--pit32-bg);border-color:var(--pit32-border);color:var(--pit32-text)}
-
 .soft-0{background:var(--pit0-soft)!important;color:var(--pit0-text)}
-
 .soft-12{background:var(--pit12-soft)!important;color:var(--pit12-text)}
-
 .soft-32{background:var(--pit32-soft)!important;color:var(--pit32-text)}
-
 .card-header-bar{padding:15px 20px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
 .seg-control{display:inline-flex;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px}
-
 .seg-btn{background:transparent;border:none;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:all 0.14s}
-
 .seg-btn:hover{color:var(--text)}
-
 .seg-btn.active{background:var(--navy);color:#fff}
-
 .month-picker{padding:7px 11px;border-radius:8px;border:1px solid var(--sky);background:#EEF4FF;color:var(--navy);font-size:12.5px;font-weight:700;outline:none}
-
 .table-scroll{overflow-x:auto}
-
 table{width:100%;border-collapse:collapse}
-
 th,td{padding:10px 14px;text-align:left;vertical-align:middle}
-
 thead tr{background:#EFF4FA;border-bottom:1px solid var(--border)}
-
 thead th{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted)}
-
 tbody tr{border-bottom:1px solid var(--border-soft);transition:background 0.12s}
-
 tbody tr:hover{background:#F8FAFD}
-
 .tr-group td{background:#F0F4FA;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);padding:6px 14px}
-
 .col-r{text-align:right;white-space:nowrap}
-
 .col-c{text-align:center;white-space:nowrap}
-
 .col-curr{background:rgba(241,245,249,0.55)}
-
 .col-new{background:rgba(232,238,255,0.45);color:var(--navy)}
-
 .row-bold td{font-weight:700;background:#F8FAFC}
-
 .row-sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-weight:400}
-
 .row-total{background:#EEF3FF!important;border-top:2px solid #9EB8F2;border-bottom:none}
-
 .row-total td{padding:15px 14px}
-
 .total-label{font-size:14.5px;font-weight:800;text-transform:uppercase;color:var(--navy)}
-
 .total-big{font-size:21px;font-weight:800;line-height:1.15}
-
 .total-sub{font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:600}
-
 .diff-badge{display:inline-flex;align-items:center;padding:5px 11px;border-radius:8px;font-size:16px;font-weight:800;border:1px solid transparent}
-
 .diff-pos{background:var(--pit0-bg);color:var(--pit0-text);border-color:var(--pit0-border)}
-
 .diff-neg{background:var(--pit32-bg);color:var(--pit32-text);border-color:var(--pit32-border)}
-
 .diff-blue{background:#E8EEFF;color:var(--navy);border-color:#B4C6F5}
-
 .txt-green{color:var(--green)}
-
 .txt-red{color:var(--red)}
-
 .txt-blue{color:var(--blue)}
-
 .txt-muted{color:var(--muted)}
-
 .row-pit37{background:var(--pit0-soft)!important;border-top:1px solid var(--pit0-border)}
-
 .row-pit37 td{color:var(--pit0-text)}
-
 .table-row-click{cursor:pointer}
-
 .table-row-selected{background:#EEF4FF!important;box-shadow:inset 3px 0 0 var(--blue)}
-
 tfoot tr{background:#EFF4FA;border-top:2px solid var(--border);font-weight:800}
-
 tfoot tr.avg-row{background:#fff;border-top:1px solid var(--border-soft);font-size:12.5px;color:var(--muted)}
-
 .bl{border-left:1px solid var(--border-soft)}
-
 .badge-mini{display:inline-block;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700;border:1px solid transparent}
-
 .chart-legend{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;color:var(--muted)}
-
 .swatch{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:4px}
-
 .chart-wrap{overflow-x:auto;padding-bottom:4px}
-
 .chart-svg{width:100%;min-width:660px;height:auto;display:block;user-select:none}
-
 .notes-card{background:#E6ECF4;border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px;font-size:12.5px;color:#38495E}
-
 .notes-card h3{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
-
 .notes-card ul{padding-left:18px;display:flex;flex-direction:column;gap:4px}
-
 .toast-box{position:fixed;bottom:20px;right:20px;z-index:200;pointer-events:none}
-
 .toast-msg{background:var(--navy);color:#fff;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,16,92,0.3);border:1px solid rgba(255,255,255,0.2)}
-
 @media(max-width:960px){.inputs-grid,.delta-banner{grid-template-columns:1fr}.delta-col{padding-left:0;border-left:none;border-top:1px solid rgba(255,255,255,0.2);padding-top:12px}.delta-col:first-child{border-top:none;padding-top:0}.advanced-grid{grid-template-columns:1fr 1fr}}
-
 @media(max-width:600px){.topbar{padding:10px 14px}.container{padding:0 12px}.two-cols,.advanced-grid{grid-template-columns:1fr}.tabs-wrap{width:100%}}
-
 @media print{body{background:#fff;padding-bottom:0}.topbar{position:static;box-shadow:none}.no-print{display:none!important}.card,.card-flush,.input-card{box-shadow:none;break-inside:avoid}}
-
 </style>
-
 </head>
-
 <body>
-
-
-
 <header class="topbar">
-
-  <div class="topbar-left">
-
-    <div class="brand-badge" aria-hidden="true">
-
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-
-        <rect x="4" y="2" width="16" height="20" rx="2"></rect>
-
-        <line x1="8" y1="6" x2="16" y2="6"></line>
-
-        <line x1="8" y1="11" x2="8.01" y2="11"></line>
-
-        <line x1="12" y1="11" x2="12.01" y2="11"></line>
-
-        <line x1="16" y1="11" x2="16.01" y2="11"></line>
-
-        <line x1="8" y1="15" x2="8.01" y2="15"></line>
-
-        <line x1="12" y1="15" x2="12.01" y2="15"></line>
-
-        <line x1="16" y1="15" x2="16.01" y2="15"></line>
-
-        <line x1="8" y1="19" x2="16" y2="19"></line>
-
-      </svg>
-
-    </div>
-
-    <div>
-
-      <div class="brand-title">Kalkulator Wynagrodzeń UoP 2027</div>
-
-      <div class="brand-sub">Porównanie stawek z Ulgą na powrót (PIT-0), autem służbowym i limitem 30× ZUS 300 990 zł</div>
-
-    </div>
-
-  </div>
-
-  <div class="topbar-right">
-
-    <div class="tabs-wrap" role="tablist" aria-label="Widok kalkulatora">
-
-      <button id="tabEmployee" type="button" role="tab" aria-selected="true" class="tab-btn active">Dla Pracownika</button>
-
-      <button id="tabEmployer" type="button" role="tab" aria-selected="false" class="tab-btn">Dla Pracodawcy</button>
-
-    </div>
-
-    <button id="btnCopySummary" type="button" class="btn no-print" title="Kopiuj podsumowanie do schowka">Kopiuj</button>
-
-    <button id="btnPrint" type="button" class="btn no-print" title="Drukuj lub zapisz jako PDF">PDF</button>
-
-  </div>
-
+<div class="topbar-left">
+<div class="brand-badge" aria-hidden="true">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="8.01" y2="11"></line><line x1="12" y1="11" x2="12.01" y2="11"></line><line x1="16" y1="11" x2="16.01" y2="11"></line><line x1="8" y1="15" x2="8.01" y2="15"></line><line x1="12" y1="15" x2="12.01" y2="15"></line><line x1="16" y1="15" x2="16.01" y2="15"></line><line x1="8" y1="19" x2="16" y2="19"></line></svg>
+</div>
+<div>
+<div class="brand-title">Kalkulator Wynagrodzeń UoP 2027</div>
+<div class="brand-sub">Porównanie stawek z Ulgą na powrót (PIT-0), autem służbowym i limitem 30× ZUS 300 990 zł</div>
+</div>
+</div>
+<div class="topbar-right">
+<div class="tabs-wrap" role="tablist" aria-label="Widok kalkulatora">
+<button id="tabEmployee" type="button" role="tab" aria-selected="true" class="tab-btn active">Dla Pracownika</button>
+<button id="tabEmployer" type="button" role="tab" aria-selected="false" class="tab-btn">Dla Pracodawcy</button>
+</div>
+<button id="btnCopySummary" type="button" class="btn no-print" title="Kopiuj podsumowanie do schowka">Kopiuj</button>
+<button id="btnPrint" type="button" class="btn no-print" title="Drukuj lub zapisz jako PDF">PDF</button>
+</div>
 </header>
-
-
-
 <main class="container">
-
-  <section class="card">
-
-    <div class="params-bar">
-
-      <div class="checks-row">
-
-        <label class="check-pill pit0-pill">
-
-          <input id="optUlgaPowrot" type="checkbox" checked>
-
-          <span>Ulga na powrót (0% do 85 528 zł)</span>
-
-        </label>
-
-        <label class="check-pill">
-
-          <input id="optPit2" type="checkbox" checked>
-
-          <span>PIT-2 (300 zł/mies.)</span>
-
-        </label>
-
-        <label class="check-pill">
-
-          <input id="optPpk" type="checkbox">
-
-          <span>PPK (2% / 1,5%)</span>
-
-        </label>
-
-        <button id="btnToggleAdvanced" type="button" class="btn-light no-print">Parametry 2027 / ZUS / KUP</button>
-
-        <button id="btnResetAll" type="button" class="btn-light no-print">Reset</button>
-
-      </div>
-
-      <div class="legend-row">
-
-        <span class="legend-label">Progi PIT 2027:</span>
-
-        <span class="pill pill-0"><span class="dot" style="background:#22C55E"></span>0% (Ulga)</span>
-
-        <span class="pill pill-12"><span class="dot" style="background:#EAB308"></span>12% (I próg)</span>
-
-        <span class="pill pill-32"><span class="dot" style="background:#EF4444"></span>32% (II próg)</span>
-
-      </div>
-
-    </div>
-
-
-
-    <div id="advancedPanel" class="advanced-grid hidden">
-
-      <div>
-
-        <label for="optYear" class="field-label">Rok podatkowy (limit 30× ZUS i płaca min.)</label>
-
-        <select id="optYear" class="select">
-
-          <option value="2027" selected>2027 (30× ZUS: 300 990 zł | min.: 4 950 zł)</option>
-
-          <option value="2026">2026 (30× ZUS: 282 600 zł | min.: 4 806 zł)</option>
-
-        </select>
-
-      </div>
-
-      <div>
-
-        <label for="optKup" class="field-label">Koszty uzyskania przychodu (KUP)</label>
-
-        <select id="optKup" class="select">
-
-          <option value="250" selected>250 zł (miejscowe, max 3 000 zł/rok)</option>
-
-          <option value="300">300 zł (dojazdowe, max 3 600 zł/rok)</option>
-
-        </select>
-
-      </div>
-
-      <div>
-
-        <label for="optAccident" class="field-label">Składka wypadkowa pracodawcy (%)</label>
-
-        <input id="optAccident" type="number" step="0.01" min="0.40" max="8.12" value="1.67" class="input tnum">
-
-      </div>
-
-      <div class="info-box">
-
-        <strong>Skala PIT 2027 i kwota wolna:</strong>
-
-        <span>12% do 120 000 zł, 32% powyżej (po uldze 85 528 zł); kwota wolna 30 000 zł (3 600 zł/rok).</span>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <section id="deltaBanner" class="delta-banner"></section>
-
-
-
-  <section class="inputs-grid">
-
-    <div class="input-card">
-
-      <div class="card-top-row">
-
-        <span class="tag tag-slate">Lewa strona: Aktualna stawka</span>
-
-        <button id="btnResetCurrent" type="button" class="link-btn no-print">Przywróć 18 000 zł</button>
-
-      </div>
-
-      <div class="two-cols">
-
-        <div>
-
-          <label for="inputCurrentGross" class="field-label">Wynagrodzenie brutto (mies.)</label>
-
-          <div class="currency-wrap">
-
-            <input id="inputCurrentGross" type="number" min="0" max="150000" step="100" value="18000" class="input tnum">
-
-            <span class="currency-unit">zł</span>
-
-          </div>
-
-        </div>
-
-        <div>
-
-          <label for="selectCurrentCar" class="field-label">Auto służbowe (ryczałt 2027)</label>
-
-          <select id="selectCurrentCar" class="select" style="height:44px">
-
-            <option value="0">Brak (0 zł)</option>
-
-            <option value="250">Do 60 kW / EV / wodór (+250 zł)</option>
-
-            <option value="400" selected>Pow. 60 kW (+400 zł)</option>
-
-          </select>
-
-        </div>
-
-      </div>
-
-      <div class="hint-box">Baza odniesienia na rok 2027. Wpisane wartości i ustawienia zapisują się automatycznie w przeglądarce.</div>
-
-    </div>
-
-
-
-    <div class="input-card highlight">
-
-      <div class="card-top-row">
-
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-
-          <span class="tag tag-blue">Prawa strona: Nowa stawka</span>
-
-          <span id="grossDiffBadge" class="tag-diff tnum">+4 000 zł brutto</span>
-
-        </div>
-
-        <div class="quick-btns no-print">
-
-          <button type="button" data-add="2000" class="quick-btn">+2k</button>
-
-          <button type="button" data-add="4000" class="quick-btn">+4k</button>
-
-          <button type="button" data-add="6000" class="quick-btn">+6k</button>
-
-          <button type="button" data-add="10000" class="quick-btn">+10k</button>
-
-        </div>
-
-      </div>
-
-      <div class="two-cols">
-
-        <div>
-
-          <label for="inputNewGross" class="field-label">Nowe wynagrodzenie brutto (mies.)</label>
-
-          <div class="currency-wrap">
-
-            <input id="inputNewGross" type="number" min="0" max="150000" step="100" value="22000" class="input tnum">
-
-            <span class="currency-unit">zł</span>
-
-          </div>
-
-        </div>
-
-        <div>
-
-          <label for="selectNewCar" class="field-label">Auto służbowe (ryczałt 2027)</label>
-
-          <select id="selectNewCar" class="select" style="height:44px">
-
-            <option value="0">Brak (0 zł)</option>
-
-            <option value="250">Do 60 kW / EV / wodór (+250 zł)</option>
-
-            <option value="400" selected>Pow. 60 kW (+400 zł)</option>
-
-          </select>
-
-        </div>
-
-      </div>
-
-      <div class="slider-wrap no-print">
-
-        <input id="sliderNewGross" type="range" min="10000" max="45000" step="500" value="22000">
-
-        <div class="slider-scale tnum">
-
-          <span>10 000 zł</span>
-
-          <span>20 000 zł</span>
-
-          <span>30 000 zł</span>
-
-          <span>45 000 zł</span>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <section class="card">
-
-    <div class="section-head">
-
-      <div>
-
-        <h2 class="section-title">Porównanie progów PIT 2027 miesiąc po miesiącu (jeden pod drugim)</h2>
-
-        <p class="section-sub">Bezpośrednio widać przejście z 0% (jasny zielony) na 12% (jasny żółty) oraz 32% (jasny czerwony). Kliknij miesiąc, aby podejrzeć jego rozbicie.</p>
-
-      </div>
-
-    </div>
-
-    <div id="stackedTimelinesContainer"></div>
-
-  </section>
-
-
-
-  <section class="card-flush">
-
-    <div class="card-header-bar">
-
-      <div>
-
-        <h2 id="summaryTitle" class="section-title">Podsumowanie porównawcze 2027 – Dla Pracownika</h2>
-
-        <p id="summarySubtitle" class="section-sub">Po lewej aktualna stawka, po prawej nowa stawka oraz dokładna różnica dla każdego składnika.</p>
-
-      </div>
-
-      <div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-
-        <div class="seg-control">
-
-          <button type="button" data-viewmode="avg" class="seg-btn active">Średnia / mies.</button>
-
-          <button type="button" data-viewmode="month" class="seg-btn">Wybrany miesiąc</button>
-
-          <button type="button" data-viewmode="year" class="seg-btn">Suma roczna (12 m-cy)</button>
-
-        </div>
-
-        <select id="selectedMonthSelect" class="month-picker hidden">
-
-          <option value="0">Styczeń</option>
-
-          <option value="1">Luty</option>
-
-          <option value="2">Marzec</option>
-
-          <option value="3">Kwiecień</option>
-
-          <option value="4">Maj</option>
-
-          <option value="5">Czerwiec</option>
-
-          <option value="6">Lipiec</option>
-
-          <option value="7">Sierpień</option>
-
-          <option value="8">Wrzesień</option>
-
-          <option value="9">Październik</option>
-
-          <option value="10">Listopad</option>
-
-          <option value="11">Grudzień</option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-    <div id="comparisonBreakdownContainer" class="table-scroll"></div>
-
-  </section>
-
-
-
-  <section class="card">
-
-    <div class="section-head">
-
-      <div>
-
-        <h2 id="chartTitle" class="section-title">Wynagrodzenie Netto 2027 miesiąc po miesiącu (Styczeń – Grudzień)</h2>
-
-        <p id="chartSubtitle" class="section-sub">Kolor słupka nowej stawki pokazuje aktualny próg PIT (0% zielony, 12% żółty, 32% czerwony).</p>
-
-      </div>
-
-      <div class="chart-legend">
-
-        <span><span class="swatch" style="background:#CBD5E1"></span>Aktualna</span>
-
-        <span><span class="swatch" style="background:#4ADE80;border:1px solid #16A34A"></span>Nowa (kolor progu)</span>
-
-      </div>
-
-    </div>
-
-    <div id="monthlyChartContainer" class="chart-wrap"></div>
-
-  </section>
-
-
-
-  <section class="card-flush">
-
-    <div class="card-header-bar">
-
-      <div>
-
-        <h2 id="tableTitle" class="section-title">Harmonogram miesięczny 2027 – Dla Pracownika (Styczeń – Grudzień)</h2>
-
-        <p class="section-sub">Kliknij dowolny wiersz, aby wyświetlić szczegółowe składki dla tego miesiąca w tabeli powyżej.</p>
-
-      </div>
-
-      <span id="tableLimitBadge" class="pill pill-zus tnum">Limit 30× ZUS (2027): 300 990 zł | Płaca min.: 4 950 zł</span>
-
-    </div>
-
-    <div class="table-scroll">
-
-      <table style="min-width:780px">
-
-        <thead id="monthlyTableHead"></thead>
-
-        <tbody id="monthlyTableBody" class="tnum"></tbody>
-
-        <tfoot id="monthlyTableFoot" class="tnum"></tfoot>
-
-      </table>
-
-    </div>
-
-  </section>
-
-
-
-  <footer class="notes-card">
-
-    <h3>Zasady wyliczeń i parametry obowiązujące w 2027 roku:</h3>
-
-    <ul>
-
-      <li><strong>Limit 30-krotności ZUS (2027):</strong> od 1 stycznia 2027 r. wynosi <strong>300 990 zł</strong> (Obwieszczenie MRPiPS z 3 listopada 2026 r., M.P. 2026 poz. 1098; 30 × prognozowane przeciętne wynagrodzenie 10 033 zł). Po jego przekroczeniu ustają składki emerytalna i rentowa pracownika i pracodawcy.</li>
-
-      <li><strong>Skala podatkowa PIT 2027 i Ulga na powrót (PIT-0):</strong> ulga zwalnia z PIT przychody do <strong>85 528 zł rocznie</strong> (włącznie z ryczałtem za auto służbowe). Po wyczerpaniu limitu ulgi w 2027 r. obowiązuje skala <strong>12% do 120 000 zł</strong> dochodu opodatkowanego oraz <strong>32% powyżej 120 000 zł</strong> (nowelizacja zmieniająca skalę została zawetowana 27 listopada 2026 r.).</li>
-
-      <li><strong>Kwota wolna (30 000 zł) i zwrot PIT-37:</strong> kwota zmniejszająca podatek w 2027 r. wynosi <strong>3 600 zł rocznie</strong> (PIT-2: 300 zł/mies.). W miesiącach z ulgą 0% pracodawca nie potrąca PIT-2 — niewykorzystaną kwotę odzyskasz w zeznaniu rocznym <strong>PIT-37</strong> (łącznie do 115 528 zł bez PIT).</li>
-
-      <li><strong>Płaca minimalna i Fundusz Pracy (2027):</strong> minimalne wynagrodzenie od 1 stycznia 2027 r. wynosi <strong>4 950 zł brutto</strong> (rozporządzenie RM z 14 września 2026 r.) — Fundusz Pracy i FS (2,45%) naliczany jest po stronie pracodawcy, gdy miesięczna podstawa ZUS osiąga co najmniej kwotę płacy minimalnej.</li>
-
-      <li><strong>Auto służbowe (250 zł / 400 zł) i KUP:</strong> ryczałt w 2027 r. (250 zł do 60 kW / EV / wodór lub 400 zł pow. 60 kW) powiększa podstawę ZUS obu stron oraz podstawę PIT. Koszty uzyskania przychodu wynoszą niezmiennie 250 zł (miejscowe) lub 300 zł (dojazdowe).</li>
-
-    </ul>
-
-  </footer>
-
+<section class="card">
+<div class="params-bar">
+<div class="checks-row">
+<label class="check-pill pit0-pill"><input id="optUlgaPowrot" type="checkbox" checked><span>Ulga na powrót (0% do 85 528 zł)</span></label>
+<label class="check-pill"><input id="optPit2" type="checkbox" checked><span>PIT-2 (300 zł/mies.)</span></label>
+<label class="check-pill"><input id="optPpk" type="checkbox"><span>PPK (2% / 1,5%)</span></label>
+<button id="btnToggleAdvanced" type="button" class="btn-light no-print">Parametry 2027 / ZUS / KUP</button>
+<button id="btnResetAll" type="button" class="btn-light no-print">Reset</button>
+</div>
+<div class="legend-row">
+<span class="legend-label">Progi PIT 2027:</span>
+<span class="pill pill-0"><span class="dot" style="background:#22C55E"></span>0% (Ulga)</span>
+<span class="pill pill-12"><span class="dot" style="background:#EAB308"></span>12% (I próg)</span>
+<span class="pill pill-32"><span class="dot" style="background:#EF4444"></span>32% (II próg)</span>
+</div>
+</div>
+<div id="advancedPanel" class="advanced-grid hidden">
+<div>
+<label for="optYear" class="field-label">Rok podatkowy (limit 30× ZUS i płaca min.)</label>
+<select id="optYear" class="select">
+<option value="2027" selected>2027 (30× ZUS: 300 990 zł | min.: 4 950 zł)</option>
+<option value="2026">2026 (30× ZUS: 282 600 zł | min.: 4 806 zł)</option>
+</select>
+</div>
+<div>
+<label for="optKup" class="field-label">Koszty uzyskania przychodu (KUP)</label>
+<select id="optKup" class="select">
+<option value="250" selected>250 zł (miejscowe, max 3 000 zł/rok)</option>
+<option value="300">300 zł (dojazdowe, max 3 600 zł/rok)</option>
+</select>
+</div>
+<div>
+<label for="optAccident" class="field-label">Składka wypadkowa pracodawcy (%)</label>
+<input id="optAccident" type="number" step="0.01" min="0.40" max="8.12" value="1.67" class="input tnum">
+</div>
+<div class="info-box">
+<strong>Skala PIT 2027 i kwota wolna:</strong>
+<span>12% do 120 000 zł, 32% powyżej (po uldze 85 528 zł); kwota wolna 30 000 zł (3 600 zł/rok).</span>
+</div>
+</div>
+</section>
+<section id="deltaBanner" class="delta-banner"></section>
+<section class="inputs-grid">
+<div class="input-card">
+<div class="card-top-row">
+<span class="tag tag-slate">Lewa strona: Aktualna stawka</span>
+<button id="btnResetCurrent" type="button" class="link-btn no-print">Przywróć 18 000 zł</button>
+</div>
+<div class="two-cols">
+<div>
+<label for="inputCurrentGross" class="field-label">Wynagrodzenie brutto (mies.)</label>
+<div class="currency-wrap">
+<input id="inputCurrentGross" type="number" min="0" max="150000" step="100" value="18000" class="input tnum">
+<span class="currency-unit">zł</span>
+</div>
+</div>
+<div>
+<label for="selectCurrentCar" class="field-label">Auto służbowe (ryczałt 2027)</label>
+<select id="selectCurrentCar" class="select" style="height:44px">
+<option value="0">Brak (0 zł)</option>
+<option value="250">Do 60 kW / EV / wodór (+250 zł)</option>
+<option value="400" selected>Pow. 60 kW (+400 zł)</option>
+</select>
+</div>
+</div>
+<div class="hint-box">Baza odniesienia na rok 2027. Wpisane wartości i ustawienia zapisują się automatycznie w przeglądarce.</div>
+</div>
+<div class="input-card highlight">
+<div class="card-top-row">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span class="tag tag-blue">Prawa strona: Nowa stawka</span>
+<span id="grossDiffBadge" class="tag-diff tnum">+4 000 zł brutto</span>
+</div>
+<div class="quick-btns no-print">
+<button type="button" data-add="2000" class="quick-btn">+2k</button>
+<button type="button" data-add="4000" class="quick-btn">+4k</button>
+<button type="button" data-add="6000" class="quick-btn">+6k</button>
+<button type="button" data-add="10000" class="quick-btn">+10k</button>
+</div>
+</div>
+<div class="two-cols">
+<div>
+<label for="inputNewGross" class="field-label">Nowe wynagrodzenie brutto (mies.)</label>
+<div class="currency-wrap">
+<input id="inputNewGross" type="number" min="0" max="150000" step="100" value="22000" class="input tnum">
+<span class="currency-unit">zł</span>
+</div>
+</div>
+<div>
+<label for="selectNewCar" class="field-label">Auto służbowe (ryczałt 2027)</label>
+<select id="selectNewCar" class="select" style="height:44px">
+<option value="0">Brak (0 zł)</option>
+<option value="250">Do 60 kW / EV / wodór (+250 zł)</option>
+<option value="400" selected>Pow. 60 kW (+400 zł)</option>
+</select>
+</div>
+</div>
+<div class="slider-wrap no-print">
+<input id="sliderNewGross" type="range" min="10000" max="45000" step="500" value="22000">
+<div class="slider-scale tnum"><span>10 000 zł</span><span>20 000 zł</span><span>30 000 zł</span><span>45 000 zł</span></div>
+</div>
+</div>
+</section>
+<section class="card">
+<div class="section-head">
+<div>
+<h2 class="section-title">Porównanie progów PIT 2027 miesiąc po miesiącu (jeden pod drugim)</h2>
+<p class="section-sub">Bezpośrednio widać przejście z 0% (jasny zielony) na 12% (jasny żółty) oraz 32% (jasny czerwony). Kliknij miesiąc, aby podejrzeć jego rozbicie.</p>
+</div>
+</div>
+<div id="stackedTimelinesContainer"></div>
+</section>
+<section class="card-flush">
+<div class="card-header-bar">
+<div>
+<h2 id="summaryTitle" class="section-title">Podsumowanie porównawcze 2027 – Dla Pracownika</h2>
+<p id="summarySubtitle" class="section-sub">Po lewej aktualna stawka, po prawej nowa stawka oraz dokładna różnica dla każdego składnika.</p>
+</div>
+<div class="no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<div class="seg-control">
+<button type="button" data-viewmode="avg" class="seg-btn active">Średnia / mies.</button>
+<button type="button" data-viewmode="month" class="seg-btn">Wybrany miesiąc</button>
+<button type="button" data-viewmode="year" class="seg-btn">Suma roczna (12 m-cy)</button>
+</div>
+<select id="selectedMonthSelect" class="month-picker hidden">
+<option value="0">Styczeń</option>
+<option value="1">Luty</option>
+<option value="2">Marzec</option>
+<option value="3">Kwiecień</option>
+<option value="4">Maj</option>
+<option value="5">Czerwiec</option>
+<option value="6">Lipiec</option>
+<option value="7">Sierpień</option>
+<option value="8">Wrzesień</option>
+<option value="9">Październik</option>
+<option value="10">Listopad</option>
+<option value="11">Grudzień</option>
+</select>
+</div>
+</div>
+<div id="comparisonBreakdownContainer" class="table-scroll"></div>
+</section>
+<section class="card">
+<div class="section-head">
+<div>
+<h2 id="chartTitle" class="section-title">Wynagrodzenie Netto 2027 miesiąc po miesiącu (Styczeń – Grudzień)</h2>
+<p id="chartSubtitle" class="section-sub">Kolor słupka nowej stawki pokazuje aktualny próg PIT (0% zielony, 12% żółty, 32% czerwony).</p>
+</div>
+<div class="chart-legend">
+<span><span class="swatch" style="background:#CBD5E1"></span>Aktualna</span>
+<span><span class="swatch" style="background:#4ADE80;border:1px solid #16A34A"></span>Nowa (kolor progu)</span>
+</div>
+</div>
+<div id="monthlyChartContainer" class="chart-wrap"></div>
+</section>
+<section class="card-flush">
+<div class="card-header-bar">
+<div>
+<h2 id="tableTitle" class="section-title">Harmonogram miesięczny 2027 – Dla Pracownika (Styczeń – Grudzień)</h2>
+<p class="section-sub">Kliknij dowolny wiersz, aby wyświetlić szczegółowe składki dla tego miesiąca w tabeli powyżej.</p>
+</div>
+<span id="tableLimitBadge" class="pill pill-zus tnum">Limit 30× ZUS (2027): 300 990 zł | Płaca min.: 4 950 zł</span>
+</div>
+<div class="table-scroll">
+<table style="min-width:780px">
+<thead id="monthlyTableHead"></thead>
+<tbody id="monthlyTableBody" class="tnum"></tbody>
+<tfoot id="monthlyTableFoot" class="tnum"></tfoot>
+</table>
+</div>
+</section>
+<footer class="notes-card">
+<h3>Zasady wyliczeń i parametry obowiązujące w 2027 roku:</h3>
+<ul>
+<li><strong>Limit 30-krotności ZUS (2027):</strong> od 1 stycznia 2027 r. wynosi <strong>300 990 zł</strong> (Obwieszczenie MRPiPS z 3 listopada 2026 r.; 30 × prognozowane przeciętne wynagrodzenie 10 033 zł). Po jego przekroczeniu ustają składki emerytalna i rentowa pracownika i pracodawcy.</li>
+<li><strong>Skala podatkowa PIT 2027 i Ulga na powrót (PIT-0):</strong> ulga zwalnia z PIT przychody do <strong>85 528 zł rocznie</strong> (włącznie z ryczałtem za auto służbowe). Po wyczerpaniu limitu ulgi obowiązuje skala <strong>12% do 120 000 zł</strong> dochodu opodatkowanego oraz <strong>32% powyżej 120 000 zł</strong>.</li>
+<li><strong>Kwota wolna (30 000 zł) i zwrot PIT-37:</strong> kwota zmniejszająca podatek w 2027 r. wynosi <strong>3 600 zł rocznie</strong> (PIT-2: 300 zł/mies.). W miesiącach z ulgą 0% pracodawca nie potrąca PIT-2 — niewykorzystaną kwotę odzyskasz w zeznaniu rocznym <strong>PIT-37</strong> (łącznie do 115 528 zł bez PIT).</li>
+<li><strong>Płaca minimalna i Fundusz Pracy (2027):</strong> minimalne wynagrodzenie od 1 stycznia 2027 r. wynosi <strong>4 950 zł brutto</strong> (rozporządzenie RM z 14 września 2026 r.) — Fundusz Pracy i FS (2,45%) naliczany jest po stronie pracodawcy, gdy miesięczna podstawa ZUS osiąga co najmniej kwotę płacy minimalnej.</li>
+<li><strong>Auto służbowe (250 zł / 400 zł) i KUP:</strong> ryczałt w 2027 r. (250 zł do 60 kW / EV / wodór lub 400 zł pow. 60 kW) powiększa podstawę ZUS obu stron oraz podstawę PIT. Koszty uzyskania przychodu wynoszą 250 zł (miejscowe) lub 300 zł (dojazdowe).</li>
+</ul>
+</footer>
 </main>
-
-
-
 <div id="toastContainer" class="toast-box no-print"></div>
-
-
-
 <script>
-
 (function(){
-
   'use strict';
-
-
-
   const STORAGE_KEY = 'kalkulator_uop_2027_standalone_v1';
-
   const MONTHS_FULL = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
-
   const MONTHS_SHORT = ['Sty','Lut','Mar','Kwi','Maj','Cze','Lip','Sie','Wrz','Paź','Lis','Gru'];
-
   const ZUS_LIMITS = { 2027: 300990, 2026: 282600 };
-
   const MIN_WAGES = { 2027: 4950, 2026: 4806 };
-
   const PIT0_LIMIT = 85528;
-
   const TAX_THRESHOLD_32 = 120000;
-
   const ANNUAL_TAX_FREE_REDUCTION = 3600;
-
   const MONTHLY_PIT2_REDUCTION = 300;
-
-
-
   const DEFAULT_STATE = {
-
     activeTab: 'employee',
-
     viewMode: 'avg',
-
     selectedMonth: 0,
-
     currentGross: 18000,
-
     currentCar: 400,
-
     newGross: 22000,
-
     newCar: 400,
-
     ulgaNaPowrot: true,
-
     pit2: true,
-
     ppk: false,
-
     year: 2027,
-
     kup: 250,
-
     accidentRate: 1.67
-
   };
-
-
-
   const state = Object.assign({}, DEFAULT_STATE);
-
   let lastCurr = null;
-
   let lastNext = null;
-
   let toastTimer = null;
-
-
-
   function loadState(){
-
     try{
-
       const raw = window.localStorage.getItem(STORAGE_KEY);
-
       if(!raw) return;
-
       const p = JSON.parse(raw);
-
       if(!p || typeof p !== 'object') return;
-
       if(p.activeTab === 'employee' || p.activeTab === 'employer') state.activeTab = p.activeTab;
-
       if(p.viewMode === 'avg' || p.viewMode === 'month' || p.viewMode === 'year') state.viewMode = p.viewMode;
-
       if(Number.isInteger(p.selectedMonth) && p.selectedMonth >= 0 && p.selectedMonth <= 11) state.selectedMonth = p.selectedMonth;
-
       if(Number.isFinite(p.currentGross) && p.currentGross >= 0) state.currentGross = p.currentGross;
-
       if([0,250,400].includes(p.currentCar)) state.currentCar = p.currentCar;
-
       if(Number.isFinite(p.newGross) && p.newGross >= 0) state.newGross = p.newGross;
-
       if([0,250,400].includes(p.newCar)) state.newCar = p.newCar;
-
       if(typeof p.ulgaNaPowrot === 'boolean') state.ulgaNaPowrot = p.ulgaNaPowrot;
-
       if(typeof p.pit2 === 'boolean') state.pit2 = p.pit2;
-
       if(typeof p.ppk === 'boolean') state.ppk = p.ppk;
-
       if(p.year === 2026 || p.year === 2027) state.year = p.year;
-
       if(p.kup === 250 || p.kup === 300) state.kup = p.kup;
-
       if(Number.isFinite(p.accidentRate) && p.accidentRate >= 0) state.accidentRate = p.accidentRate;
-
     }catch(e){}
-
   }
-
-
-
   function saveState(){
-
     try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
-
   }
-
-
-
   function showToast(msg){
-
     const box = document.getElementById('toastContainer');
-
     if(!box) return;
-
     if(toastTimer) clearTimeout(toastTimer);
-
     box.innerHTML = '<div class="toast-msg">' + msg + '</div>';
-
     toastTimer = setTimeout(function(){ box.innerHTML = ''; }, 2400);
-
   }
-
-
-
   function round2(v){ return Math.round((v + Number.EPSILON) * 100) / 100; }
-
-
-
   function fmtPLN(val, showSign){
-
     const n = Number.isFinite(val) ? val : 0;
-
     const s = new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(n));
-
     if(n < -0.004) return '−' + s + ' zł';
-
     if(showSign && n > 0.004) return '+' + s + ' zł';
-
     return s + ' zł';
-
   }
-
-
-
   function fmtInt(val, showSign){
-
     const n = Math.round(Number.isFinite(val) ? val : 0);
-
     const s = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0}).format(Math.abs(n));
-
     if(n < 0) return '−' + s + ' zł';
-
     if(showSign && n > 0) return '+' + s + ' zł';
-
     return s + ' zł';
-
   }
-
-
-
   function calculateYear(grossSalary, carBenefit, opts){
-
     const gross = Math.max(0, Number(grossSalary) || 0);
-
     const car = Math.max(0, Number(carBenefit) || 0);
-
     const zusLimit = ZUS_LIMITS[opts.year] || 300990;
-
     const minWage = MIN_WAGES[opts.year] || 4950;
-
     const accidentPct = Math.max(0, Number(opts.accidentRate) || 1.67) / 100;
-
     const kupSetting = Number(opts.kup) || 250;
-
-
-
     let cumZusBase = 0;
-
     let cumPit0Rev = 0;
-
     let cumTaxableIncome = 0;
-
     let monthEnter12 = null;
-
     let monthEnter32 = null;
-
     let monthZusCap = null;
-
     const months = [];
-
-
-
     for(let m = 0; m < 12; m++){
-
       const zusRevenue = round2(gross + car);
-
       const remZus = Math.max(0, zusLimit - cumZusBase);
-
       const erBase = round2(Math.min(zusRevenue, remZus));
-
       const zusCapped = zusRevenue > 0 && erBase < zusRevenue;
-
       if(zusCapped && monthZusCap === null) monthZusCap = m;
-
       cumZusBase = round2(cumZusBase + zusRevenue);
-
-
-
       const empEmerytalna = round2(erBase * 0.0976);
-
       const empRentowa = round2(erBase * 0.015);
-
       const empChorobowa = round2(zusRevenue * 0.0245);
-
       const empSocialTotal = round2(empEmerytalna + empRentowa + empChorobowa);
-
-
-
       const erEmerytalna = round2(erBase * 0.0976);
-
       const erRentowa = round2(erBase * 0.065);
-
       const erWypadkowa = round2(zusRevenue * accidentPct);
-
       const erFP = zusRevenue >= minWage ? round2(zusRevenue * 0.0245) : 0;
-
       const erFGSP = round2(zusRevenue * 0.001);
-
-
-
       const empPpk = opts.ppk ? round2(zusRevenue * 0.02) : 0;
-
       const erPpk = opts.ppk ? round2(zusRevenue * 0.015) : 0;
-
-
-
       const erOverheadTotal = round2(erEmerytalna + erRentowa + erWypadkowa + erFP + erFGSP + erPpk);
-
       const erTotalCost = round2(gross + erOverheadTotal);
-
-
-
       const healthBase = Math.max(0, round2(zusRevenue - empSocialTotal));
-
       let empHealth = round2(healthBase * 0.09);
-
       if(zusRevenue > 0 && zusRevenue < 2000){
-
         const hypBase = Math.max(0, Math.round(zusRevenue - empSocialTotal - kupSetting));
-
         const hypPit2021 = Math.max(0, round2(hypBase * 0.17 - (opts.pit2 ? 43.76 : 0)));
-
         if(empHealth > hypPit2021) empHealth = hypPit2021;
-
       }
-
-
-
       const pitRevenue = round2(zusRevenue + erPpk);
-
       let exemptRev = 0;
-
       let taxableRev = pitRevenue;
-
       if(opts.ulgaNaPowrot){
-
         const remPit0 = Math.max(0, round2(PIT0_LIMIT - cumPit0Rev));
-
         exemptRev = round2(Math.min(pitRevenue, remPit0));
-
         taxableRev = round2(pitRevenue - exemptRev);
-
         cumPit0Rev = round2(cumPit0Rev + pitRevenue);
-
       }
-
-
-
       let monthTaxableIncome = 0;
-
       let pitAdvance = 0;
-
       let bracket = '0';
-
       let bracketLabel = '0%';
-
-
-
       if(taxableRev > 0.004){
-
         const taxableZusShare = zusRevenue > 0 ? Math.max(0, zusRevenue - exemptRev) / zusRevenue : 0;
-
         const deductibleSocial = round2(empSocialTotal * taxableZusShare);
-
         const appliedKup = Math.min(kupSetting, Math.max(0, taxableRev - deductibleSocial));
-
         monthTaxableIncome = Math.max(0, Math.round(taxableRev - deductibleSocial - appliedKup));
-
-
-
         const prevCum = cumTaxableIncome;
-
         cumTaxableIncome += monthTaxableIncome;
-
         const pit2Red = opts.pit2 ? MONTHLY_PIT2_REDUCTION : 0;
-
         const isTrans0to12 = exemptRev > 0.004;
-
-
-
         if(monthEnter12 === null) monthEnter12 = m;
-
-
-
         if(prevCum >= TAX_THRESHOLD_32){
-
           bracket = '32';
-
           bracketLabel = '32%';
-
           pitAdvance = Math.max(0, Math.round(monthTaxableIncome * 0.32 - pit2Red));
-
           if(monthEnter32 === null) monthEnter32 = m;
-
         } else if(cumTaxableIncome > TAX_THRESHOLD_32){
-
           bracket = '32';
-
           bracketLabel = isTrans0to12 ? '0%→32%' : '12%→32%';
-
           const part12 = TAX_THRESHOLD_32 - prevCum;
-
           const part32 = cumTaxableIncome - TAX_THRESHOLD_32;
-
           pitAdvance = Math.max(0, Math.round(part12 * 0.12 + part32 * 0.32 - pit2Red));
-
           if(monthEnter32 === null) monthEnter32 = m;
-
         } else {
-
           bracket = '12';
-
           bracketLabel = isTrans0to12 ? '0%→12%' : '12%';
-
           pitAdvance = Math.max(0, Math.round(monthTaxableIncome * 0.12 - pit2Red));
-
         }
-
       }
-
-
-
       const empTotalDeductions = round2(empSocialTotal + empHealth + pitAdvance + empPpk);
-
       const netSalary = round2(gross - empTotalDeductions);
-
-
-
       months.push({
-
         index:m, name:MONTHS_FULL[m], shortName:MONTHS_SHORT[m],
-
-        gross, car, zusRevenue,
-
-        empEmerytalna, empRentowa, empChorobowa, empSocialTotal, empHealth, pitAdvance, empPpk, empTotalDeductions, netSalary,
-
-        erEmerytalna, erRentowa, erWypadkowa, erFP, erFGSP, erPpk, erOverheadTotal, erTotalCost,
-
-        monthTaxableIncome, cumTaxableIncome, zusCapped, bracket, bracketLabel
-
+        gross:gross, car:car, zusRevenue:zusRevenue,
+        empEmerytalna:empEmerytalna, empRentowa:empRentowa, empChorobowa:empChorobowa, empSocialTotal:empSocialTotal,
+        empHealth:empHealth, pitAdvance:pitAdvance, empPpk:empPpk, empTotalDeductions:empTotalDeductions, netSalary:netSalary,
+        erEmerytalna:erEmerytalna, erRentowa:erRentowa, erWypadkowa:erWypadkowa, erFP:erFP, erFGSP:erFGSP, erPpk:erPpk,
+        erOverheadTotal:erOverheadTotal, erTotalCost:erTotalCost,
+        monthTaxableIncome:monthTaxableIncome, cumTaxableIncome:cumTaxableIncome, zusCapped:zusCapped,
+        bracket:bracket, bracketLabel:bracketLabel
       });
-
     }
-
-
-
     const sum = function(k){ return round2(months.reduce(function(a,b){ return a + b[k]; }, 0)); };
-
     const annual = {
-
       gross:sum('gross'), car:sum('car'),
-
       empEmerytalna:sum('empEmerytalna'), empRentowa:sum('empRentowa'), empChorobowa:sum('empChorobowa'),
-
       empSocialTotal:sum('empSocialTotal'), empHealth:sum('empHealth'), pitAdvance:sum('pitAdvance'),
-
       empPpk:sum('empPpk'), empTotalDeductions:sum('empTotalDeductions'), netSalary:sum('netSalary'),
-
       erEmerytalna:sum('erEmerytalna'), erRentowa:sum('erRentowa'), erWypadkowa:sum('erWypadkowa'),
-
       erFP:sum('erFP'), erFGSP:sum('erFGSP'), erPpk:sum('erPpk'),
-
       erOverheadTotal:sum('erOverheadTotal'), erTotalCost:sum('erTotalCost'),
-
       taxableIncome:Math.round(sum('monthTaxableIncome'))
-
     };
-
     const avg = {};
-
     Object.keys(annual).forEach(function(k){ avg[k] = round2(annual[k] / 12); });
-
-
-
     let annualTaxDue = 0;
-
     if(annual.taxableIncome <= 30000){
-
       annualTaxDue = 0;
-
     } else if(annual.taxableIncome <= TAX_THRESHOLD_32){
-
       annualTaxDue = Math.max(0, Math.round(annual.taxableIncome * 0.12 - ANNUAL_TAX_FREE_REDUCTION));
-
     } else {
-
       annualTaxDue = Math.round(10800 + (annual.taxableIncome - TAX_THRESHOLD_32) * 0.32);
-
     }
-
     const estimatedPit37Refund = Math.round(annual.pitAdvance - annualTaxDue);
-
-
-
     let carNetImpactYear = 0;
-
     let carErCostImpactYear = 0;
-
     if(car > 0){
-
       const noCar = calculateYear(gross, 0, opts);
-
       carNetImpactYear = round2(annual.netSalary - noCar.annual.netSalary);
-
       carErCostImpactYear = round2(annual.erTotalCost - noCar.annual.erTotalCost);
-
     }
-
-
-
     return {
-
-      months, annual, avg,
-
-      monthEnter12, monthEnter32, monthZusCap,
-
-      estimatedPit37Refund,
-
-      carNetImpactYear, carNetImpactAvg:round2(carNetImpactYear / 12),
-
-      carErCostImpactYear, carErCostImpactAvg:round2(carErCostImpactYear / 12)
-
+      months:months, annual:annual, avg:avg,
+      monthEnter12:monthEnter12, monthEnter32:monthEnter32, monthZusCap:monthZusCap,
+      estimatedPit37Refund:estimatedPit37Refund,
+      carNetImpactYear:carNetImpactYear, carNetImpactAvg:round2(carNetImpactYear / 12),
+      carErCostImpactYear:carErCostImpactYear, carErCostImpactAvg:round2(carErCostImpactYear / 12)
     };
-
   }
-
-
-
   function bracketStyle(b){
-
     if(b === '0') return { tile:'b-0', soft:'soft-0', fill:'#4ADE80', stroke:'#16A34A' };
-
     if(b === '12') return { tile:'b-12', soft:'soft-12', fill:'#FACC15', stroke:'#CA8A04' };
-
     return { tile:'b-32', soft:'soft-32', fill:'#F87171', stroke:'#DC2626' };
-
   }
-
-
-
   function renderDeltaBanner(curr, next){
-
     const el = document.getElementById('deltaBanner');
-
     const diffGross = round2(state.newGross - state.currentGross);
-
     const diffNetAvg = round2(next.avg.netSalary - curr.avg.netSalary);
-
     const diffNetYear = round2(next.annual.netSalary - curr.annual.netSalary);
-
     const diffCostAvg = round2(next.avg.erTotalCost - curr.avg.erTotalCost);
-
     const diffCostYear = round2(next.annual.erTotalCost - curr.annual.erTotalCost);
-
-
-
     let eff = 'Zmień nową stawkę po prawej stronie, aby zobaczyć różnicę na rękę i w kosztach pracodawcy w ' + state.year + ' r.';
-
     if(Math.abs(diffGross) > 1){
-
       const pGross = (diffNetAvg / diffGross) * 100;
-
       const pCost = Math.abs(diffCostAvg) > 1 ? (diffNetAvg / diffCostAvg) * 100 : 0;
-
       eff = state.activeTab === 'employee'
-
         ? 'Z każdego +1 000 zł brutto podwyżki zostaje Ci średnio <strong>' + fmtInt(pGross * 10) + '</strong> netto (' + pGross.toFixed(1) + '%).'
-
         : 'Z każdego +1 000 zł dodatkowego kosztu firmy pracownik otrzymuje średnio <strong>' + fmtInt(pCost * 10) + '</strong> netto (' + pCost.toFixed(1) + '%).';
-
     }
-
-
-
     if(state.activeTab === 'employee'){
-
       el.innerHTML =
-
-        '<div class="delta-col">' +
-
-          '<div class="delta-kicker">Zysk netto pracownika ' + state.year + ' (śr. mies.)</div>' +
-
-          '<div class="delta-big tnum">' + fmtPLN(diffNetAvg, true) + '</div>' +
-
-          '<div class="delta-sub tnum">Różnica brutto: ' + fmtInt(diffGross, true) + ' / mies.</div>' +
-
-        '</div>' +
-
-        '<div class="delta-col">' +
-
-          '<div class="delta-kicker">Zysk netto rocznie (12 mies.)</div>' +
-
-          '<div class="delta-med tnum">' + fmtInt(diffNetYear, true) + '</div>' +
-
-          '<div class="delta-sub tnum">Ze zwrotem PIT-37: ' + fmtInt(diffNetYear + (next.estimatedPit37Refund - curr.estimatedPit37Refund), true) + '</div>' +
-
-        '</div>' +
-
+        '<div class="delta-col"><div class="delta-kicker">Zysk netto pracownika ' + state.year + ' (śr. mies.)</div><div class="delta-big tnum">' + fmtPLN(diffNetAvg, true) + '</div><div class="delta-sub tnum">Różnica brutto: ' + fmtInt(diffGross, true) + ' / mies.</div></div>' +
+        '<div class="delta-col"><div class="delta-kicker">Zysk netto rocznie (12 mies.)</div><div class="delta-med tnum">' + fmtInt(diffNetYear, true) + '</div><div class="delta-sub tnum">Ze zwrotem PIT-37: ' + fmtInt(diffNetYear + (next.estimatedPit37Refund - curr.estimatedPit37Refund), true) + '</div></div>' +
         '<div class="delta-col delta-note">' + eff + '</div>';
-
     } else {
-
       el.innerHTML =
-
-        '<div class="delta-col">' +
-
-          '<div class="delta-kicker">Dodatkowy koszt pracodawcy ' + state.year + ' (śr. mies.)</div>' +
-
-          '<div class="delta-big tnum">' + fmtPLN(diffCostAvg, true) + '</div>' +
-
-          '<div class="delta-sub tnum">Pracownik zyskuje netto: ' + fmtPLN(diffNetAvg, true) + ' / mies.</div>' +
-
-        '</div>' +
-
-        '<div class="delta-col">' +
-
-          '<div class="delta-kicker">Dodatkowy koszt roczny (12 mies.)</div>' +
-
-          '<div class="delta-med tnum">' + fmtInt(diffCostYear, true) + '</div>' +
-
-          '<div class="delta-sub tnum">Łączny koszt nowej stawki: ' + fmtInt(next.annual.erTotalCost) + ' / rok</div>' +
-
-        '</div>' +
-
+        '<div class="delta-col"><div class="delta-kicker">Dodatkowy koszt pracodawcy ' + state.year + ' (śr. mies.)</div><div class="delta-big tnum">' + fmtPLN(diffCostAvg, true) + '</div><div class="delta-sub tnum">Pracownik zyskuje netto: ' + fmtPLN(diffNetAvg, true) + ' / mies.</div></div>' +
+        '<div class="delta-col"><div class="delta-kicker">Dodatkowy koszt roczny (12 mies.)</div><div class="delta-med tnum">' + fmtInt(diffCostYear, true) + '</div><div class="delta-sub tnum">Łączny koszt nowej stawki: ' + fmtInt(next.annual.erTotalCost) + ' / rok</div></div>' +
         '<div class="delta-col delta-note">' + eff + '</div>';
-
     }
-
   }
-
-
-
   function buildThresholdBadges(calc, compare){
-
     let b12 = '';
-
     if(!state.ulgaNaPowrot){
-
       b12 = '<span class="pill pill-12">12% od Stycznia</span>';
-
     } else if(calc.monthEnter12 === null){
-
       b12 = '<span class="pill pill-0">0% cały rok</span>';
-
     } else {
-
       let note = '';
-
       if(compare && compare.monthEnter12 !== null && compare.monthEnter12 !== calc.monthEnter12){
-
         const d = compare.monthEnter12 - calc.monthEnter12;
-
         note = d > 0 ? ' (' + d + ' mies. wcześniej)' : ' (' + Math.abs(d) + ' mies. później)';
-
       }
-
       b12 = '<span class="pill pill-12">0%→12%: od ' + MONTHS_FULL[calc.monthEnter12] + note + '</span>';
-
     }
-
-
-
     let b32 = '';
-
     if(calc.monthEnter32 === null){
-
       const zapas = Math.max(0, TAX_THRESHOLD_32 - calc.annual.taxableIncome);
-
       b32 = '<span class="pill pill-0">32%: brak (zapas ' + fmtInt(zapas) + ')</span>';
-
     } else {
-
       let note = '';
-
       if(compare && compare.monthEnter32 !== null && compare.monthEnter32 !== calc.monthEnter32){
-
         const d = compare.monthEnter32 - calc.monthEnter32;
-
         note = d > 0 ? ' (' + d + ' mies. wcześniej)' : ' (' + Math.abs(d) + ' mies. później)';
-
       } else if(compare && compare.monthEnter32 === null){
-
         note = ' (nowy próg!)';
-
       }
-
       b32 = '<span class="pill pill-32">32%: od ' + MONTHS_FULL[calc.monthEnter32] + note + '</span>';
-
     }
-
-
-
-    const bZus = calc.monthZusCap !== null
-
-      ? '<span class="pill pill-zus">30× ZUS: ' + MONTHS_FULL[calc.monthZusCap] + '</span>'
-
-      : '';
-
-
-
+    const bZus = calc.monthZusCap !== null ? '<span class="pill pill-zus">30× ZUS: ' + MONTHS_FULL[calc.monthZusCap] + '</span>' : '';
     return '<div class="band-badges">' + b12 + b32 + bZus + '</div>';
-
   }
-
-
-
   function renderStackedTimelines(curr, next){
-
     const box = document.getElementById('stackedTimelinesContainer');
-
     const isEmp = state.activeTab === 'employee';
-
     const key = isEmp ? 'netSalary' : 'erTotalCost';
-
     const label = isEmp ? 'Netto' : 'Koszt';
-
-
-
     const headers = MONTHS_SHORT.map(function(m, idx){
-
       const act = state.viewMode === 'month' && state.selectedMonth === idx ? ' active' : '';
-
       return '<button type="button" data-month="' + idx + '" class="m-head-btn month-tile' + act + '">' + m + '</button>';
-
     }).join('');
-
-
-
     const renderTiles = function(calc, tag){
-
       return calc.months.map(function(m){
-
         const st = bracketStyle(m.bracket);
-
         const sel = state.viewMode === 'month' && state.selectedMonth === m.index ? ' selected' : '';
-
         const kVal = (m[key] / 1000).toFixed(1).replace('.', ',') + 'k';
-
-        return '<button type="button" data-month="' + m.index + '" class="tile month-tile ' + st.tile + sel + '" title="' + m.name + ' ' + state.year + ' (' + tag + '): Próg ' + m.bracketLabel + ' | Netto: ' + fmtPLN(m.netSalary) + ' | Koszt firmy: ' + fmtPLN(m.erTotalCost) + '">' +
-
-          '<span class="tile-pct">' + m.bracket + '%</span>' +
-
-          '<span class="tile-val tnum">' + kVal + '</span>' +
-
-        '</button>';
-
+        return '<button type="button" data-month="' + m.index + '" class="tile month-tile ' + st.tile + sel + '" title="' + m.name + ' ' + state.year + ' (' + tag + '): Próg ' + m.bracketLabel + ' | Netto: ' + fmtPLN(m.netSalary) + ' | Koszt firmy: ' + fmtPLN(m.erTotalCost) + '"><span class="tile-pct">' + m.bracket + '%</span><span class="tile-val tnum">' + kVal + '</span></button>';
       }).join('');
-
     };
-
-
-
     box.innerHTML =
-
       '<div class="timeline-scroll"><div class="timeline-inner">' +
-
-        '<div class="grid-12" style="padding:0 12px">' + headers + '</div>' +
-
-        '<div class="timeline-band">' +
-
-          '<div class="band-header">' +
-
-            '<div class="band-title">' +
-
-              '<span class="tag tag-slate">Aktualna</span>' +
-
-              '<span class="band-gross tnum">' + fmtInt(state.currentGross) + ' brutto</span>' +
-
-              '<span class="band-sub">(' + label + ' na kafelkach)</span>' +
-
-            '</div>' +
-
-            buildThresholdBadges(curr, null) +
-
-          '</div>' +
-
-          '<div class="grid-12">' + renderTiles(curr, 'Aktualna') + '</div>' +
-
-        '</div>' +
-
-        '<div class="timeline-band is-new">' +
-
-          '<div class="band-header">' +
-
-            '<div class="band-title">' +
-
-              '<span class="tag tag-blue">Nowa</span>' +
-
-              '<span class="band-gross tnum">' + fmtInt(state.newGross) + ' brutto</span>' +
-
-              '<span class="band-sub tnum" style="color:var(--blue);font-weight:700">(' + fmtInt(state.newGross - state.currentGross, true) + ')</span>' +
-
-            '</div>' +
-
-            buildThresholdBadges(next, curr) +
-
-          '</div>' +
-
-          '<div class="grid-12">' + renderTiles(next, 'Nowa') + '</div>' +
-
-        '</div>' +
-
+      '<div class="grid-12" style="padding:0 12px">' + headers + '</div>' +
+      '<div class="timeline-band"><div class="band-header"><div class="band-title"><span class="tag tag-slate">Aktualna</span><span class="band-gross tnum">' + fmtInt(state.currentGross) + ' brutto</span><span class="band-sub">(' + label + ' na kafelkach)</span></div>' + buildThresholdBadges(curr, null) + '</div><div class="grid-12">' + renderTiles(curr, 'Aktualna') + '</div></div>' +
+      '<div class="timeline-band is-new"><div class="band-header"><div class="band-title"><span class="tag tag-blue">Nowa</span><span class="band-gross tnum">' + fmtInt(state.newGross) + ' brutto</span><span class="band-sub tnum" style="color:var(--blue);font-weight:700">(' + fmtInt(state.newGross - state.currentGross, true) + ')</span></div>' + buildThresholdBadges(next, curr) + '</div><div class="grid-12">' + renderTiles(next, 'Nowa') + '</div></div>' +
       '</div></div>';
-
   }
-
-
-
   function renderComparisonBreakdown(curr, next){
-
     const box = document.getElementById('comparisonBreakdownContainer');
-
     const titleEl = document.getElementById('summaryTitle');
-
     const subEl = document.getElementById('summarySubtitle');
-
     const isEmp = state.activeTab === 'employee';
-
-
-
     let cD, nD, periodLabel;
-
     let cBr = null, nBr = null, cLbl = '', nLbl = '';
-
-
-
     if(state.viewMode === 'avg'){
-
       cD = curr.avg; nD = next.avg; periodLabel = 'Średnia miesięczna (Rok ' + state.year + ' / 12)';
-
     } else if(state.viewMode === 'year'){
-
       cD = curr.annual; nD = next.annual; periodLabel = 'Suma roczna ' + state.year + ' (12 miesięcy)';
-
     } else {
-
       cD = curr.months[state.selectedMonth];
-
       nD = next.months[state.selectedMonth];
-
       periodLabel = 'Wybrany miesiąc: ' + cD.name + ' ' + state.year;
-
       cBr = cD.bracket; nBr = nD.bracket;
-
       cLbl = cD.bracketLabel; nLbl = nD.bracketLabel;
-
     }
-
-
-
     titleEl.textContent = (isEmp ? 'Podsumowanie porównawcze – Dla Pracownika (' : 'Podsumowanie porównawcze – Dla Pracodawcy (') + periodLabel + ')';
-
     subEl.textContent = isEmp
-
       ? 'Bezpośrednie zestawienie wszystkich składek, podatku PIT oraz wypłaty na rękę: Aktualna vs Nowa stawka.'
-
       : 'Bezpośrednie zestawienie brutto, narzutów ZUS (z limitem 30× ZUS i płacą min. ' + fmtInt(MIN_WAGES[state.year]) + ') oraz kosztu pracodawcy.';
-
-
-
     const brPill = function(b, lbl){
-
       if(b === null) return '';
-
       return ' <span class="badge-mini ' + bracketStyle(b).tile + '">' + lbl + '</span>';
-
     };
-
-
-
     const row = function(o){
-
       const diff = round2(o.nextVal - o.currVal);
-
       let dCls = 'txt-muted';
-
       if(Math.abs(diff) > 0.004){
-
         if(o.goodPos){ dCls = diff > 0 ? 'txt-green' : 'txt-red'; }
-
         else { dCls = diff > 0 ? '' : 'txt-green'; }
-
       }
-
       const fmtCell = function(v){
-
         if(o.sign === '-') return fmtPLN(-Math.abs(v));
-
         if(o.sign === '+') return v > 0.004 ? '+' + fmtPLN(v) : fmtPLN(v);
-
         return fmtPLN(v);
-
       };
-
-      return '<tr class="' + (o.bold ? 'row-bold' : '') + '">' +
-
-        '<td>' + o.label + (o.sub ? '<div class="row-sub">' + o.sub + '</div>' : '') + '</td>' +
-
-        '<td class="col-r col-curr tnum">' + fmtCell(o.currVal) + '</td>' +
-
-        '<td class="col-r col-new tnum">' + fmtCell(o.nextVal) + '</td>' +
-
-        '<td class="col-r tnum ' + dCls + '" style="font-weight:700">' + fmtPLN(diff, true) + '</td>' +
-
-      '</tr>';
-
+      return '<tr class="' + (o.bold ? 'row-bold' : '') + '"><td>' + o.label + (o.sub ? '<div class="row-sub">' + o.sub + '</div>' : '') + '</td><td class="col-r col-curr tnum">' + fmtCell(o.currVal) + '</td><td class="col-r col-new tnum">' + fmtCell(o.nextVal) + '</td><td class="col-r tnum ' + dCls + '" style="font-weight:700">' + fmtPLN(diff, true) + '</td></tr>';
     };
-
-
-
     const cCarEmp = state.viewMode === 'year' ? curr.carNetImpactYear : curr.carNetImpactAvg;
-
     const nCarEmp = state.viewMode === 'year' ? next.carNetImpactYear : next.carNetImpactAvg;
-
     const cCarEr = state.viewMode === 'year' ? curr.carErCostImpactYear : curr.carErCostImpactAvg;
-
     const nCarEr = state.viewMode === 'year' ? next.carErCostImpactYear : next.carErCostImpactAvg;
-
-
-
     if(isEmp){
-
       const netDiff = round2(nD.netSalary - cD.netSalary);
-
       const pitDiff = round2(nD.pitAdvance - cD.pitAdvance);
-
       const pit37Diff = next.estimatedPit37Refund - curr.estimatedPit37Refund;
-
       const cEff = cD.gross > 0 ? ((cD.netSalary / cD.gross) * 100).toFixed(1) : '0.0';
-
       const nEff = nD.gross > 0 ? ((nD.netSalary / nD.gross) * 100).toFixed(1) : '0.0';
-
       const cPitCls = cBr !== null ? bracketStyle(cBr).soft : 'col-curr';
-
       const nPitCls = nBr !== null ? bracketStyle(nBr).soft : 'col-new';
-
-
-
       const ppkHtml = state.ppk ? row({ label:'Wpłata pracownika PPK (2,00%)', currVal:cD.empPpk, nextVal:nD.empPpk, sign:'-', goodPos:false }) : '';
-
       const pit37Html = (curr.estimatedPit37Refund > 5 || next.estimatedPit37Refund > 5)
-
-        ? '<tr class="row-pit37">' +
-
-            '<td><strong>Szacowany zwrot PIT-37 za ' + state.year + ' r. (rocznie)</strong><div class="row-sub" style="color:inherit;opacity:0.85">Niewykorzystana kwota wolna 30 000 zł z miesięcy objętych ulgą 0%</div></td>' +
-
-            '<td class="col-r tnum" style="font-weight:700">+' + fmtInt(curr.estimatedPit37Refund) + '</td>' +
-
-            '<td class="col-r tnum" style="font-weight:700">+' + fmtInt(next.estimatedPit37Refund) + '</td>' +
-
-            '<td class="col-r tnum" style="font-weight:800">' + fmtInt(pit37Diff, true) + '</td>' +
-
-          '</tr>'
-
+        ? '<tr class="row-pit37"><td><strong>Szacowany zwrot PIT-37 za ' + state.year + ' r. (rocznie)</strong><div class="row-sub" style="color:inherit;opacity:0.85">Niewykorzystana kwota wolna 30 000 zł z miesięcy objętych ulgą 0%</div></td><td class="col-r tnum" style="font-weight:700">+' + fmtInt(curr.estimatedPit37Refund) + '</td><td class="col-r tnum" style="font-weight:700">+' + fmtInt(next.estimatedPit37Refund) + '</td><td class="col-r tnum" style="font-weight:800">' + fmtInt(pit37Diff, true) + '</td></tr>'
         : '';
-
-
-
       box.innerHTML =
-
-        '<table style="min-width:620px">' +
-
-          '<thead><tr>' +
-
-            '<th style="width:40%">Składnik wynagrodzenia</th>' +
-
-            '<th class="col-r" style="width:20%">Aktualna (Lewa)' + brPill(cBr, cLbl) + '</th>' +
-
-            '<th class="col-r" style="width:20%;color:var(--navy)">Nowa (Prawa)' + brPill(nBr, nLbl) + '</th>' +
-
-            '<th class="col-r" style="width:20%">Różnica (+/-)</th>' +
-
-          '</tr></thead>' +
-
-          '<tbody>' +
-
-            row({ label:'Wynagrodzenie brutto', currVal:cD.gross, nextVal:nD.gross, bold:true, goodPos:true }) +
-
-            row({ label:'Auto służbowe (ryczałt do ZUS i PIT)', sub:'Realny wpływ auta na netto: Akt. ' + fmtPLN(cCarEmp) + ' | Nowa ' + fmtPLN(nCarEmp), currVal:cD.car, nextVal:nD.car, sign:'+', goodPos:false }) +
-
-            '<tr class="tr-group"><td colspan="4">Składki i podatek odliczane od wynagrodzenia</td></tr>' +
-
-            row({ label:'Składka emerytalna (9,76% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.empEmerytalna, nextVal:nD.empEmerytalna, sign:'-', goodPos:false }) +
-
-            row({ label:'Składka rentowa (1,50% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.empRentowa, nextVal:nD.empRentowa, sign:'-', goodPos:false }) +
-
-            row({ label:'Składka chorobowa (2,45%)', currVal:cD.empChorobowa, nextVal:nD.empChorobowa, sign:'-', goodPos:false }) +
-
-            row({ label:'Składka zdrowotna (9,00%)', currVal:cD.empHealth, nextVal:nD.empHealth, sign:'-', goodPos:false }) +
-
-            '<tr>' +
-
-              '<td><strong>Zaliczka na podatek PIT</strong><div class="row-sub">Uwzględnia Ulgę na powrót (0% do 85 528 zł) i próg 120 000 zł</div></td>' +
-
-              '<td class="col-r tnum ' + cPitCls + '" style="font-weight:700">' + fmtPLN(-cD.pitAdvance) + brPill(cBr, cLbl) + '</td>' +
-
-              '<td class="col-r tnum ' + nPitCls + '" style="font-weight:700">' + fmtPLN(-nD.pitAdvance) + brPill(nBr, nLbl) + '</td>' +
-
-              '<td class="col-r tnum ' + (pitDiff > 0.004 ? 'txt-red' : 'txt-green') + '" style="font-weight:700">' + fmtPLN(pitDiff, true) + '</td>' +
-
-            '</tr>' +
-
-            ppkHtml +
-
-            row({ label:'Suma wszystkich potrąceń (ZUS + Zdrowotna + PIT)', currVal:cD.empTotalDeductions, nextVal:nD.empTotalDeductions, sign:'-', bold:true, goodPos:false }) +
-
-            '<tr class="row-total">' +
-
-              '<td><div class="total-label">Wynagrodzenie Na Rękę (Netto)</div><div class="total-sub tnum">Zostaje z brutto: <strong>' + cEff + '%</strong> vs <strong style="color:var(--blue)">' + nEff + '%</strong></div></td>' +
-
-              '<td class="col-r tnum"><div class="total-big">' + fmtPLN(cD.netSalary) + '</div><div class="total-sub">Rok: ' + fmtInt(curr.annual.netSalary) + '</div></td>' +
-
-              '<td class="col-r tnum" style="color:var(--navy)"><div class="total-big">' + fmtPLN(nD.netSalary) + '</div><div class="total-sub" style="color:var(--blue)">Rok: ' + fmtInt(next.annual.netSalary) + '</div></td>' +
-
-              '<td class="col-r tnum"><span class="diff-badge ' + (netDiff >= 0 ? 'diff-pos' : 'diff-neg') + '">' + fmtPLN(netDiff, true) + '</span><div class="total-sub ' + (netDiff >= 0 ? 'txt-green' : 'txt-red') + '">Rok: ' + fmtInt(next.annual.netSalary - curr.annual.netSalary, true) + '</div></td>' +
-
-            '</tr>' +
-
-            pit37Html +
-
-          '</tbody>' +
-
-        '</table>';
-
+        '<table style="min-width:620px"><thead><tr><th style="width:40%">Składnik wynagrodzenia</th><th class="col-r" style="width:20%">Aktualna (Lewa)' + brPill(cBr, cLbl) + '</th><th class="col-r" style="width:20%;color:var(--navy)">Nowa (Prawa)' + brPill(nBr, nLbl) + '</th><th class="col-r" style="width:20%">Różnica (+/-)</th></tr></thead><tbody>' +
+        row({ label:'Wynagrodzenie brutto', currVal:cD.gross, nextVal:nD.gross, bold:true, goodPos:true }) +
+        row({ label:'Auto służbowe (ryczałt do ZUS i PIT)', sub:'Realny wpływ auta na netto: Akt. ' + fmtPLN(cCarEmp) + ' | Nowa ' + fmtPLN(nCarEmp), currVal:cD.car, nextVal:nD.car, sign:'+', goodPos:false }) +
+        '<tr class="tr-group"><td colspan="4">Składki i podatek odliczane od wynagrodzenia</td></tr>' +
+        row({ label:'Składka emerytalna (9,76% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.empEmerytalna, nextVal:nD.empEmerytalna, sign:'-', goodPos:false }) +
+        row({ label:'Składka rentowa (1,50% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.empRentowa, nextVal:nD.empRentowa, sign:'-', goodPos:false }) +
+        row({ label:'Składka chorobowa (2,45%)', currVal:cD.empChorobowa, nextVal:nD.empChorobowa, sign:'-', goodPos:false }) +
+        row({ label:'Składka zdrowotna (9,00%)', currVal:cD.empHealth, nextVal:nD.empHealth, sign:'-', goodPos:false }) +
+        '<tr><td><strong>Zaliczka na podatek PIT</strong><div class="row-sub">Uwzględnia Ulgę na powrót (0% do 85 528 zł) i próg 120 000 zł</div></td><td class="col-r tnum ' + cPitCls + '" style="font-weight:700">' + fmtPLN(-cD.pitAdvance) + brPill(cBr, cLbl) + '</td><td class="col-r tnum ' + nPitCls + '" style="font-weight:700">' + fmtPLN(-nD.pitAdvance) + brPill(nBr, nLbl) + '</td><td class="col-r tnum ' + (pitDiff > 0.004 ? 'txt-red' : 'txt-green') + '" style="font-weight:700">' + fmtPLN(pitDiff, true) + '</td></tr>' +
+        ppkHtml +
+        row({ label:'Suma wszystkich potrąceń (ZUS + Zdrowotna + PIT)', currVal:cD.empTotalDeductions, nextVal:nD.empTotalDeductions, sign:'-', bold:true, goodPos:false }) +
+        '<tr class="row-total"><td><div class="total-label">Wynagrodzenie Na Rękę (Netto)</div><div class="total-sub tnum">Zostaje z brutto: <strong>' + cEff + '%</strong> vs <strong style="color:var(--blue)">' + nEff + '%</strong></div></td><td class="col-r tnum"><div class="total-big">' + fmtPLN(cD.netSalary) + '</div><div class="total-sub">Rok: ' + fmtInt(curr.annual.netSalary) + '</div></td><td class="col-r tnum" style="color:var(--navy)"><div class="total-big">' + fmtPLN(nD.netSalary) + '</div><div class="total-sub" style="color:var(--blue)">Rok: ' + fmtInt(next.annual.netSalary) + '</div></td><td class="col-r tnum"><span class="diff-badge ' + (netDiff >= 0 ? 'diff-pos' : 'diff-neg') + '">' + fmtPLN(netDiff, true) + '</span><div class="total-sub ' + (netDiff >= 0 ? 'txt-green' : 'txt-red') + '">Rok: ' + fmtInt(next.annual.netSalary - curr.annual.netSalary, true) + '</div></td></tr>' +
+        pit37Html + '</tbody></table>';
     } else {
-
       const costDiff = round2(nD.erTotalCost - cD.erTotalCost);
-
       const cW = cD.erTotalCost > 0 ? ((cD.netSalary / cD.erTotalCost) * 100).toFixed(1) : '0.0';
-
       const nW = nD.erTotalCost > 0 ? ((nD.netSalary / nD.erTotalCost) * 100).toFixed(1) : '0.0';
-
       const ppkHtml = state.ppk ? row({ label:'Wpłata pracodawcy PPK (1,50%)', currVal:cD.erPpk, nextVal:nD.erPpk, sign:'+', goodPos:false }) : '';
-
-
-
       box.innerHTML =
-
-        '<table style="min-width:620px">' +
-
-          '<thead><tr>' +
-
-            '<th style="width:40%">Składnik kosztu pracodawcy</th>' +
-
-            '<th class="col-r" style="width:20%">Aktualna (Lewa)' + brPill(cBr, cLbl) + '</th>' +
-
-            '<th class="col-r" style="width:20%;color:var(--navy)">Nowa (Prawa)' + brPill(nBr, nLbl) + '</th>' +
-
-            '<th class="col-r" style="width:20%">Różnica (+/-)</th>' +
-
-          '</tr></thead>' +
-
-          '<tbody>' +
-
-            row({ label:'Wynagrodzenie brutto pracownika', currVal:cD.gross, nextVal:nD.gross, bold:true, goodPos:false }) +
-
-            row({ label:'Auto służbowe (powiększa podstawę ZUS)', sub:'Dodatkowy ZUS pracodawcy od auta: Akt. +' + fmtPLN(cCarEr) + ' | Nowa +' + fmtPLN(nCarEr), currVal:cD.car, nextVal:nD.car, sign:'+', goodPos:false }) +
-
-            '<tr class="tr-group"><td colspan="4">Narzuty po stronie pracodawcy (doliczane do brutto)</td></tr>' +
-
-            row({ label:'Składka emerytalna pracodawcy (9,76% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.erEmerytalna, nextVal:nD.erEmerytalna, sign:'+', goodPos:false }) +
-
-            row({ label:'Składka rentowa pracodawcy (6,50% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.erRentowa, nextVal:nD.erRentowa, sign:'+', goodPos:false }) +
-
-            row({ label:'Składka wypadkowa (' + state.accidentRate.toFixed(2) + '%)', currVal:cD.erWypadkowa, nextVal:nD.erWypadkowa, sign:'+', goodPos:false }) +
-
-            row({ label:'Fundusz Pracy i FS (2,45%, od ' + fmtInt(MIN_WAGES[state.year]) + ')', currVal:cD.erFP, nextVal:nD.erFP, sign:'+', goodPos:false }) +
-
-            row({ label:'FGŚP (0,10%)', currVal:cD.erFGSP, nextVal:nD.erFGSP, sign:'+', goodPos:false }) +
-
-            ppkHtml +
-
-            row({ label:'Suma narzutów ZUS pracodawcy', currVal:cD.erOverheadTotal, nextVal:nD.erOverheadTotal, sign:'+', bold:true, goodPos:false }) +
-
-            '<tr class="row-total">' +
-
-              '<td><div class="total-label">Całkowity Koszt Pracodawcy</div><div class="total-sub tnum">Pracownik dostaje netto: <strong>' + cW + '%</strong> vs <strong style="color:var(--blue)">' + nW + '%</strong> kosztu firmy</div></td>' +
-
-              '<td class="col-r tnum"><div class="total-big">' + fmtPLN(cD.erTotalCost) + '</div><div class="total-sub">Rok: ' + fmtInt(curr.annual.erTotalCost) + '</div></td>' +
-
-              '<td class="col-r tnum" style="color:var(--navy)"><div class="total-big">' + fmtPLN(nD.erTotalCost) + '</div><div class="total-sub" style="color:var(--blue)">Rok: ' + fmtInt(next.annual.erTotalCost) + '</div></td>' +
-
-              '<td class="col-r tnum"><span class="diff-badge ' + (costDiff <= 0 ? 'diff-pos' : 'diff-blue') + '">' + fmtPLN(costDiff, true) + '</span><div class="total-sub txt-blue">Rok: ' + fmtInt(next.annual.erTotalCost - curr.annual.erTotalCost, true) + '</div></td>' +
-
-            '</tr>' +
-
-          '</tbody>' +
-
-        '</table>';
-
+        '<table style="min-width:620px"><thead><tr><th style="width:40%">Składnik kosztu pracodawcy</th><th class="col-r" style="width:20%">Aktualna (Lewa)' + brPill(cBr, cLbl) + '</th><th class="col-r" style="width:20%;color:var(--navy)">Nowa (Prawa)' + brPill(nBr, nLbl) + '</th><th class="col-r" style="width:20%">Różnica (+/-)</th></tr></thead><tbody>' +
+        row({ label:'Wynagrodzenie brutto pracownika', currVal:cD.gross, nextVal:nD.gross, bold:true, goodPos:false }) +
+        row({ label:'Auto służbowe (powiększa podstawę ZUS)', sub:'Dodatkowy ZUS pracodawcy od auta: Akt. +' + fmtPLN(cCarEr) + ' | Nowa +' + fmtPLN(nCarEr), currVal:cD.car, nextVal:nD.car, sign:'+', goodPos:false }) +
+        '<tr class="tr-group"><td colspan="4">Narzuty po stronie pracodawcy (doliczane do brutto)</td></tr>' +
+        row({ label:'Składka emerytalna pracodawcy (9,76% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.erEmerytalna, nextVal:nD.erEmerytalna, sign:'+', goodPos:false }) +
+        row({ label:'Składka rentowa pracodawcy (6,50% do ' + fmtInt(ZUS_LIMITS[state.year]) + ')', currVal:cD.erRentowa, nextVal:nD.erRentowa, sign:'+', goodPos:false }) +
+        row({ label:'Składka wypadkowa (' + state.accidentRate.toFixed(2) + '%)', currVal:cD.erWypadkowa, nextVal:nD.erWypadkowa, sign:'+', goodPos:false }) +
+        row({ label:'Fundusz Pracy i FS (2,45%, od ' + fmtInt(MIN_WAGES[state.year]) + ')', currVal:cD.erFP, nextVal:nD.erFP, sign:'+', goodPos:false }) +
+        row({ label:'FGŚP (0,10%)', currVal:cD.erFGSP, nextVal:nD.erFGSP, sign:'+', goodPos:false }) +
+        ppkHtml +
+        row({ label:'Suma narzutów ZUS pracodawcy', currVal:cD.erOverheadTotal, nextVal:nD.erOverheadTotal, sign:'+', bold:true, goodPos:false }) +
+        '<tr class="row-total"><td><div class="total-label">Całkowity Koszt Pracodawcy</div><div class="total-sub tnum">Pracownik dostaje netto: <strong>' + cW + '%</strong> vs <strong style="color:var(--blue)">' + nW + '%</strong> kosztu firmy</div></td><td class="col-r tnum"><div class="total-big">' + fmtPLN(cD.erTotalCost) + '</div><div class="total-sub">Rok: ' + fmtInt(curr.annual.erTotalCost) + '</div></td><td class="col-r tnum" style="color:var(--navy)"><div class="total-big">' + fmtPLN(nD.erTotalCost) + '</div><div class="total-sub" style="color:var(--blue)">Rok: ' + fmtInt(next.annual.erTotalCost) + '</div></td><td class="col-r tnum"><span class="diff-badge ' + (costDiff <= 0 ? 'diff-pos' : 'diff-blue') + '">' + fmtPLN(costDiff, true) + '</span><div class="total-sub txt-blue">Rok: ' + fmtInt(next.annual.erTotalCost - curr.annual.erTotalCost, true) + '</div></td></tr>' +
+        '</tbody></table>';
     }
-
   }
-
-
-
   function renderMonthlyChart(curr, next){
-
     const box = document.getElementById('monthlyChartContainer');
-
     const isEmp = state.activeTab === 'employee';
-
     document.getElementById('chartTitle').textContent = isEmp
-
       ? 'Wynagrodzenie Netto ' + state.year + ' miesiąc po miesiącu (Styczeń – Grudzień)'
-
       : 'Całkowity koszt pracodawcy ' + state.year + ' miesiąc po miesiącu (Styczeń – Grudzień)';
-
     document.getElementById('chartSubtitle').textContent = isEmp
-
       ? 'Kolor słupka nowej stawki oznacza próg PIT (0% jasny zielony, 12% jasny żółty, 32% jasny czerwony).'
-
       : 'Kolor słupka nowej stawki pokazuje próg PIT pracownika; spadki pod koniec roku wynikają z limitu 30× ZUS (' + fmtInt(ZUS_LIMITS[state.year]) + ').';
-
-
-
     const key = isEmp ? 'netSalary' : 'erTotalCost';
-
     const maxV = Math.max.apply(null, [1000].concat(curr.months.map(function(m){return m[key];}), next.months.map(function(m){return m[key];})));
-
     const yMax = Math.ceil(maxV / 2000) * 2000;
-
-
-
     const W = 860, H = 225, pL = 54, pR = 16, pT = 18, pB = 32;
-
     const plotW = W - pL - pR, plotH = H - pT - pB;
-
     const gW = plotW / 12, bW = Math.min(20, gW * 0.34);
-
-
-
     let grid = '';
-
     for(let i = 0; i <= 4; i++){
-
       const v = (yMax / 4) * i;
-
       const y = pT + plotH - (v / yMax) * plotH;
-
       grid += '<line x1="' + pL + '" y1="' + y + '" x2="' + (W - pR) + '" y2="' + y + '" stroke="#DCE4EE" stroke-dasharray="' + (i === 0 ? '0' : '4 4') + '"/>' +
-
               '<text x="' + (pL - 8) + '" y="' + (y + 4) + '" text-anchor="end" fill="#506075" font-size="10.5" font-weight="600">' + Math.round(v / 1000) + 'k</text>';
-
     }
-
-
-
     let bars = '';
-
     for(let i = 0; i < 12; i++){
-
       const cm = curr.months[i], nm = next.months[i];
-
       const cx = pL + i * gW + gW / 2;
-
       const hC = Math.max(2, (cm[key] / yMax) * plotH);
-
       const hN = Math.max(2, (nm[key] / yMax) * plotH);
-
       const yC = pT + plotH - hC;
-
       const yN = pT + plotH - hN;
-
       const st = bracketStyle(nm.bracket);
-
       const sel = state.viewMode === 'month' && state.selectedMonth === i;
-
-
-
       bars += '<g class="chart-month-group" data-month="' + i + '" style="cursor:pointer">' +
-
         (sel ? '<rect x="' + (pL + i * gW + 3) + '" y="' + (pT - 6) + '" width="' + (gW - 6) + '" height="' + (plotH + 28) + '" rx="7" fill="#E8EEFF"/>' : '') +
-
         '<rect x="' + (cx - bW - 2) + '" y="' + yC + '" width="' + bW + '" height="' + hC + '" rx="3.5" fill="#CBD5E1"><title>' + cm.name + ' (Aktualna): ' + fmtPLN(cm[key]) + ' | Próg: ' + cm.bracketLabel + '</title></rect>' +
-
         '<rect x="' + (cx + 2) + '" y="' + yN + '" width="' + bW + '" height="' + hN + '" rx="3.5" fill="' + st.fill + '" stroke="' + st.stroke + '" stroke-width="1"><title>' + nm.name + ' (Nowa): ' + fmtPLN(nm[key]) + ' | Próg: ' + nm.bracketLabel + '</title></rect>' +
-
-        '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + (sel ? '#0014AA' : '#475569') + '" font-size="11.5" font-weight="' + (sel ? '800' : '600') + '">' + MONTHS_SHORT[i] + '</text>' +
-
-      '</g>';
-
+        '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + (sel ? '#0014AA' : '#475569') + '" font-size="11.5" font-weight="' + (sel ? '800' : '600') + '">' + MONTHS_SHORT[i] + '</text></g>';
     }
-
-
-
     box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart-svg">' + grid + bars + '</svg>';
-
   }
-
-
-
   function renderMonthlyTable(curr, next){
-
     const thead = document.getElementById('monthlyTableHead');
-
     const tbody = document.getElementById('monthlyTableBody');
-
     const tfoot = document.getElementById('monthlyTableFoot');
-
     const isEmp = state.activeTab === 'employee';
-
-
-
     document.getElementById('tableLimitBadge').textContent = 'Limit 30× ZUS (' + state.year + '): ' + fmtInt(ZUS_LIMITS[state.year]) + ' | Płaca min.: ' + fmtInt(MIN_WAGES[state.year]);
-
     document.getElementById('tableTitle').textContent = isEmp
-
       ? 'Harmonogram miesięczny ' + state.year + ' – Dla Pracownika (Styczeń – Grudzień)'
-
       : 'Harmonogram miesięczny ' + state.year + ' – Dla Pracodawcy (Styczeń – Grudzień)';
-
-
-
     if(isEmp){
-
-      thead.innerHTML = '<tr>' +
-
-        '<th>Miesiąc</th>' +
-
-        '<th class="col-c bl">Akt.: Próg</th><th class="col-r">ZUS + Zdr.</th><th class="col-r">PIT</th><th class="col-r col-curr">Netto (Akt.)</th>' +
-
-        '<th class="col-c bl" style="color:var(--navy)">Nowa: Próg</th><th class="col-r" style="color:var(--navy)">ZUS + Zdr.</th><th class="col-r" style="color:var(--navy)">PIT</th><th class="col-r col-new">Netto (Nowa)</th>' +
-
-        '<th class="col-r bl">Różnica Netto</th>' +
-
-      '</tr>';
-
-
-
+      thead.innerHTML = '<tr><th>Miesiąc</th><th class="col-c bl">Akt.: Próg</th><th class="col-r">ZUS + Zdr.</th><th class="col-r">PIT</th><th class="col-r col-curr">Netto (Akt.)</th><th class="col-c bl" style="color:var(--navy)">Nowa: Próg</th><th class="col-r" style="color:var(--navy)">ZUS + Zdr.</th><th class="col-r" style="color:var(--navy)">PIT</th><th class="col-r col-new">Netto (Nowa)</th><th class="col-r bl">Różnica Netto</th></tr>';
       tbody.innerHTML = curr.months.map(function(cm, i){
-
         const nm = next.months[i];
-
         const cS = bracketStyle(cm.bracket), nS = bracketStyle(nm.bracket);
-
         const diff = round2(nm.netSalary - cm.netSalary);
-
         const sel = state.viewMode === 'month' && state.selectedMonth === i ? ' table-row-selected' : '';
-
-        return '<tr data-month="' + i + '" class="table-row-click' + sel + '">' +
-
-          '<td><strong>' + cm.name + '</strong>' + (nm.zusCapped ? ' <span class="badge-mini pill-zus">30×</span>' : '') + '</td>' +
-
-          '<td class="col-c bl ' + cS.soft + '"><span class="badge-mini ' + cS.tile + '">' + cm.bracketLabel + '</span></td>' +
-
-          '<td class="col-r txt-muted">' + fmtPLN(cm.empSocialTotal + cm.empHealth) + '</td>' +
-
-          '<td class="col-r ' + cS.soft + '">' + fmtPLN(cm.pitAdvance) + '</td>' +
-
-          '<td class="col-r col-curr" style="font-weight:700">' + fmtPLN(cm.netSalary) + '</td>' +
-
-          '<td class="col-c bl ' + nS.soft + '"><span class="badge-mini ' + nS.tile + '">' + nm.bracketLabel + '</span></td>' +
-
-          '<td class="col-r txt-muted">' + fmtPLN(nm.empSocialTotal + nm.empHealth) + '</td>' +
-
-          '<td class="col-r ' + nS.soft + '">' + fmtPLN(nm.pitAdvance) + '</td>' +
-
-          '<td class="col-r col-new" style="font-weight:700">' + fmtPLN(nm.netSalary) + '</td>' +
-
-          '<td class="col-r bl ' + (diff >= 0 ? 'txt-green' : 'txt-red') + '" style="font-weight:800">' + fmtPLN(diff, true) + '</td>' +
-
-        '</tr>';
-
+        return '<tr data-month="' + i + '" class="table-row-click' + sel + '"><td><strong>' + cm.name + '</strong>' + (nm.zusCapped ? ' <span class="badge-mini pill-zus">30×</span>' : '') + '</td><td class="col-c bl ' + cS.soft + '"><span class="badge-mini ' + cS.tile + '">' + cm.bracketLabel + '</span></td><td class="col-r txt-muted">' + fmtPLN(cm.empSocialTotal + cm.empHealth) + '</td><td class="col-r ' + cS.soft + '">' + fmtPLN(cm.pitAdvance) + '</td><td class="col-r col-curr" style="font-weight:700">' + fmtPLN(cm.netSalary) + '</td><td class="col-c bl ' + nS.soft + '"><span class="badge-mini ' + nS.tile + '">' + nm.bracketLabel + '</span></td><td class="col-r txt-muted">' + fmtPLN(nm.empSocialTotal + nm.empHealth) + '</td><td class="col-r ' + nS.soft + '">' + fmtPLN(nm.pitAdvance) + '</td><td class="col-r col-new" style="font-weight:700">' + fmtPLN(nm.netSalary) + '</td><td class="col-r bl ' + (diff >= 0 ? 'txt-green' : 'txt-red') + '" style="font-weight:800">' + fmtPLN(diff, true) + '</td></tr>';
       }).join('');
-
-
-
       const dY = round2(next.annual.netSalary - curr.annual.netSalary);
-
       const dA = round2(next.avg.netSalary - curr.avg.netSalary);
-
       tfoot.innerHTML =
-
-        '<tr>' +
-
-          '<td>SUMA ROCZNA</td><td class="col-c bl">12 m-cy</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.annual.empSocialTotal + curr.annual.empHealth) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.annual.pitAdvance) + '</td>' +
-
-          '<td class="col-r col-curr">' + fmtPLN(curr.annual.netSalary) + '</td>' +
-
-          '<td class="col-c bl">12 m-cy</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.annual.empSocialTotal + next.annual.empHealth) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.annual.pitAdvance) + '</td>' +
-
-          '<td class="col-r col-new">' + fmtPLN(next.annual.netSalary) + '</td>' +
-
-          '<td class="col-r bl ' + (dY >= 0 ? 'txt-green' : 'txt-red') + '">' + fmtPLN(dY, true) + '</td>' +
-
-        '</tr>' +
-
-        '<tr class="avg-row">' +
-
-          '<td>ŚREDNIA MIES.</td><td class="col-c bl">—</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.avg.empSocialTotal + curr.avg.empHealth) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.avg.pitAdvance) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.avg.netSalary) + '</td>' +
-
-          '<td class="col-c bl">—</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.avg.empSocialTotal + next.avg.empHealth) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.avg.pitAdvance) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.avg.netSalary) + '</td>' +
-
-          '<td class="col-r bl ' + (dA >= 0 ? 'txt-green' : 'txt-red') + '">' + fmtPLN(dA, true) + '</td>' +
-
-        '</tr>';
-
+        '<tr><td>SUMA ROCZNA</td><td class="col-c bl">12 m-cy</td><td class="col-r">' + fmtPLN(curr.annual.empSocialTotal + curr.annual.empHealth) + '</td><td class="col-r">' + fmtPLN(curr.annual.pitAdvance) + '</td><td class="col-r col-curr">' + fmtPLN(curr.annual.netSalary) + '</td><td class="col-c bl">12 m-cy</td><td class="col-r">' + fmtPLN(next.annual.empSocialTotal + next.annual.empHealth) + '</td><td class="col-r">' + fmtPLN(next.annual.pitAdvance) + '</td><td class="col-r col-new">' + fmtPLN(next.annual.netSalary) + '</td><td class="col-r bl ' + (dY >= 0 ? 'txt-green' : 'txt-red') + '">' + fmtPLN(dY, true) + '</td></tr>' +
+        '<tr class="avg-row"><td>ŚREDNIA MIES.</td><td class="col-c bl">—</td><td class="col-r">' + fmtPLN(curr.avg.empSocialTotal + curr.avg.empHealth) + '</td><td class="col-r">' + fmtPLN(curr.avg.pitAdvance) + '</td><td class="col-r">' + fmtPLN(curr.avg.netSalary) + '</td><td class="col-c bl">—</td><td class="col-r">' + fmtPLN(next.avg.empSocialTotal + next.avg.empHealth) + '</td><td class="col-r">' + fmtPLN(next.avg.pitAdvance) + '</td><td class="col-r">' + fmtPLN(next.avg.netSalary) + '</td><td class="col-r bl ' + (dA >= 0 ? 'txt-green' : 'txt-red') + '">' + fmtPLN(dA, true) + '</td></tr>';
     } else {
-
-      thead.innerHTML = '<tr>' +
-
-        '<th>Miesiąc</th>' +
-
-        '<th class="col-c bl">Próg PIT (Akt.)</th><th class="col-r">Narzuty ZUS</th><th class="col-r col-curr">Koszt (Akt.)</th>' +
-
-        '<th class="col-c bl" style="color:var(--navy)">Próg PIT (Nowa)</th><th class="col-r" style="color:var(--navy)">Narzuty ZUS</th><th class="col-r col-new">Koszt (Nowa)</th>' +
-
-        '<th class="col-r bl">Różnica Kosztu</th>' +
-
-      '</tr>';
-
-
-
+      thead.innerHTML = '<tr><th>Miesiąc</th><th class="col-c bl">Próg PIT (Akt.)</th><th class="col-r">Narzuty ZUS</th><th class="col-r col-curr">Koszt (Akt.)</th><th class="col-c bl" style="color:var(--navy)">Próg PIT (Nowa)</th><th class="col-r" style="color:var(--navy)">Narzuty ZUS</th><th class="col-r col-new">Koszt (Nowa)</th><th class="col-r bl">Różnica Kosztu</th></tr>';
       tbody.innerHTML = curr.months.map(function(cm, i){
-
         const nm = next.months[i];
-
         const cS = bracketStyle(cm.bracket), nS = bracketStyle(nm.bracket);
-
         const diff = round2(nm.erTotalCost - cm.erTotalCost);
-
         const sel = state.viewMode === 'month' && state.selectedMonth === i ? ' table-row-selected' : '';
-
-        return '<tr data-month="' + i + '" class="table-row-click' + sel + '">' +
-
-          '<td><strong>' + cm.name + '</strong>' + (nm.zusCapped ? ' <span class="badge-mini pill-zus">30× ZUS</span>' : '') + '</td>' +
-
-          '<td class="col-c bl ' + cS.soft + '"><span class="badge-mini ' + cS.tile + '">' + cm.bracketLabel + '</span></td>' +
-
-          '<td class="col-r txt-muted">+' + fmtPLN(cm.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r col-curr" style="font-weight:700">' + fmtPLN(cm.erTotalCost) + '</td>' +
-
-          '<td class="col-c bl ' + nS.soft + '"><span class="badge-mini ' + nS.tile + '">' + nm.bracketLabel + '</span></td>' +
-
-          '<td class="col-r txt-muted">+' + fmtPLN(nm.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r col-new" style="font-weight:700">' + fmtPLN(nm.erTotalCost) + '</td>' +
-
-          '<td class="col-r bl ' + (diff <= 0 ? 'txt-green' : 'txt-blue') + '" style="font-weight:800">' + fmtPLN(diff, true) + '</td>' +
-
-        '</tr>';
-
+        return '<tr data-month="' + i + '" class="table-row-click' + sel + '"><td><strong>' + cm.name + '</strong>' + (nm.zusCapped ? ' <span class="badge-mini pill-zus">30× ZUS</span>' : '') + '</td><td class="col-c bl ' + cS.soft + '"><span class="badge-mini ' + cS.tile + '">' + cm.bracketLabel + '</span></td><td class="col-r txt-muted">+' + fmtPLN(cm.erOverheadTotal) + '</td><td class="col-r col-curr" style="font-weight:700">' + fmtPLN(cm.erTotalCost) + '</td><td class="col-c bl ' + nS.soft + '"><span class="badge-mini ' + nS.tile + '">' + nm.bracketLabel + '</span></td><td class="col-r txt-muted">+' + fmtPLN(nm.erOverheadTotal) + '</td><td class="col-r col-new" style="font-weight:700">' + fmtPLN(nm.erTotalCost) + '</td><td class="col-r bl ' + (diff <= 0 ? 'txt-green' : 'txt-blue') + '" style="font-weight:800">' + fmtPLN(diff, true) + '</td></tr>';
       }).join('');
-
-
-
       const dY = round2(next.annual.erTotalCost - curr.annual.erTotalCost);
-
       const dA = round2(next.avg.erTotalCost - curr.avg.erTotalCost);
-
       tfoot.innerHTML =
-
-        '<tr>' +
-
-          '<td>SUMA ROCZNA</td><td class="col-c bl">12 m-cy</td>' +
-
-          '<td class="col-r">+' + fmtPLN(curr.annual.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r col-curr">' + fmtPLN(curr.annual.erTotalCost) + '</td>' +
-
-          '<td class="col-c bl">12 m-cy</td>' +
-
-          '<td class="col-r">+' + fmtPLN(next.annual.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r col-new">' + fmtPLN(next.annual.erTotalCost) + '</td>' +
-
-          '<td class="col-r bl ' + (dY <= 0 ? 'txt-green' : 'txt-blue') + '">' + fmtPLN(dY, true) + '</td>' +
-
-        '</tr>' +
-
-        '<tr class="avg-row">' +
-
-          '<td>ŚREDNIA MIES.</td><td class="col-c bl">—</td>' +
-
-          '<td class="col-r">+' + fmtPLN(curr.avg.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(curr.avg.erTotalCost) + '</td>' +
-
-          '<td class="col-c bl">—</td>' +
-
-          '<td class="col-r">+' + fmtPLN(next.avg.erOverheadTotal) + '</td>' +
-
-          '<td class="col-r">' + fmtPLN(next.avg.erTotalCost) + '</td>' +
-
-          '<td class="col-r bl ' + (dA <= 0 ? 'txt-green' : 'txt-blue') + '">' + fmtPLN(dA, true) + '</td>' +
-
-        '</tr>';
-
+        '<tr><td>SUMA ROCZNA</td><td class="col-c bl">12 m-cy</td><td class="col-r">+' + fmtPLN(curr.annual.erOverheadTotal) + '</td><td class="col-r col-curr">' + fmtPLN(curr.annual.erTotalCost) + '</td><td class="col-c bl">12 m-cy</td><td class="col-r">+' + fmtPLN(next.annual.erOverheadTotal) + '</td><td class="col-r col-new">' + fmtPLN(next.annual.erTotalCost) + '</td><td class="col-r bl ' + (dY <= 0 ? 'txt-green' : 'txt-blue') + '">' + fmtPLN(dY, true) + '</td></tr>' +
+        '<tr class="avg-row"><td>ŚREDNIA MIES.</td><td class="col-c bl">—</td><td class="col-r">+' + fmtPLN(curr.avg.erOverheadTotal) + '</td><td class="col-r">' + fmtPLN(curr.avg.erTotalCost) + '</td><td class="col-c bl">—</td><td class="col-r">+' + fmtPLN(next.avg.erOverheadTotal) + '</td><td class="col-r">' + fmtPLN(next.avg.erTotalCost) + '</td><td class="col-r bl ' + (dA <= 0 ? 'txt-green' : 'txt-blue') + '">' + fmtPLN(dA, true) + '</td></tr>';
     }
-
   }
-
-
-
   function copySummary(){
-
     if(!lastCurr || !lastNext) return;
-
     const c = lastCurr, n = lastNext;
-
     const m12C = !state.ulgaNaPowrot ? 'Styczeń' : (c.monthEnter12 === null ? '0% cały rok' : MONTHS_FULL[c.monthEnter12]);
-
     const m32C = c.monthEnter32 === null ? 'Brak' : MONTHS_FULL[c.monthEnter32];
-
     const m12N = !state.ulgaNaPowrot ? 'Styczeń' : (n.monthEnter12 === null ? '0% cały rok' : MONTHS_FULL[n.monthEnter12]);
-
     const m32N = n.monthEnter32 === null ? 'Brak' : MONTHS_FULL[n.monthEnter32];
-
-
-
     const txt = [
-
       'KALKULATOR WYNAGRODZEŃ UoP (' + state.year + ' | Limit 30× ZUS: ' + fmtInt(ZUS_LIMITS[state.year]) + ')',
-
       'Ulga na powrót: ' + (state.ulgaNaPowrot ? 'TAK' : 'NIE') + ' | PIT-2: ' + (state.pit2 ? 'TAK' : 'NIE') + ' | PPK: ' + (state.ppk ? 'TAK' : 'NIE'),
-
-      '',
-
       '1) AKTUALNA: ' + fmtInt(state.currentGross) + ' brutto (+' + state.currentCar + ' zł auto)',
-
       '   • Śr. netto: ' + fmtPLN(c.avg.netSalary) + ' (Rok: ' + fmtInt(c.annual.netSalary) + ')',
-
       '   • Śr. koszt firmy: ' + fmtPLN(c.avg.erTotalCost) + ' (Rok: ' + fmtInt(c.annual.erTotalCost) + ')',
-
       '   • Progi PIT: 12% od ' + m12C + ' | 32% od ' + m32C,
-
-      '',
-
       '2) NOWA: ' + fmtInt(state.newGross) + ' brutto (+' + state.newCar + ' zł auto)',
-
       '   • Śr. netto: ' + fmtPLN(n.avg.netSalary) + ' (Rok: ' + fmtInt(n.annual.netSalary) + ')',
-
       '   • Śr. koszt firmy: ' + fmtPLN(n.avg.erTotalCost) + ' (Rok: ' + fmtInt(n.annual.erTotalCost) + ')',
-
       '   • Progi PIT: 12% od ' + m12N + ' | 32% od ' + m32N,
-
-      '',
-
       '3) RÓŻNICA (NOWA vs AKTUALNA):',
-
       '   • Brutto: ' + fmtInt(state.newGross - state.currentGross, true) + ' / mies.',
-
       '   • Netto: ' + fmtPLN(n.avg.netSalary - c.avg.netSalary, true) + ' / mies. (' + fmtInt(n.annual.netSalary - c.annual.netSalary, true) + ' / rok)',
-
       '   • Koszt pracodawcy: ' + fmtPLN(n.avg.erTotalCost - c.avg.erTotalCost, true) + ' / mies. (' + fmtInt(n.annual.erTotalCost - c.annual.erTotalCost, true) + ' / rok)'
-
     ].join('\n');
-
-
-
     if(navigator.clipboard && navigator.clipboard.writeText){
-
       navigator.clipboard.writeText(txt).then(function(){ showToast('Skopiowano podsumowanie do schowka!'); }).catch(function(){ fallbackCopy(txt); });
-
     } else {
-
       fallbackCopy(txt);
-
     }
-
   }
-
-
-
   function fallbackCopy(txt){
-
     try{
-
       const ta = document.createElement('textarea');
-
       ta.value = txt;
-
       ta.style.position = 'fixed';
-
       ta.style.opacity = '0';
-
       document.body.appendChild(ta);
-
       ta.select();
-
       document.execCommand('copy');
-
       document.body.removeChild(ta);
-
       showToast('Skopiowano podsumowanie do schowka!');
-
     }catch(e){
-
       showToast('Nie udało się skopiować tekstu.');
-
     }
-
   }
-
-
-
   function syncTabsUI(){
-
     const tEmp = document.getElementById('tabEmployee');
-
     const tEr = document.getElementById('tabEmployer');
-
     const isEmp = state.activeTab === 'employee';
-
     tEmp.className = 'tab-btn' + (isEmp ? ' active' : '');
-
     tEmp.setAttribute('aria-selected', String(isEmp));
-
     tEr.className = 'tab-btn' + (!isEmp ? ' active' : '');
-
     tEr.setAttribute('aria-selected', String(!isEmp));
-
   }
-
-
-
   function syncViewModeUI(){
-
     document.querySelectorAll('.seg-btn').forEach(function(b){
-
       b.className = 'seg-btn' + (b.getAttribute('data-viewmode') === state.viewMode ? ' active' : '');
-
     });
-
     const sel = document.getElementById('selectedMonthSelect');
-
     if(state.viewMode === 'month'){
-
       sel.classList.remove('hidden');
-
       sel.value = String(state.selectedMonth);
-
     } else {
-
       sel.classList.add('hidden');
-
     }
-
   }
-
-
-
   function syncInputsFromState(){
-
     document.getElementById('inputCurrentGross').value = state.currentGross;
-
     document.getElementById('selectCurrentCar').value = String(state.currentCar);
-
     document.getElementById('inputNewGross').value = state.newGross;
-
     document.getElementById('sliderNewGross').value = Math.min(45000, Math.max(10000, state.newGross));
-
     document.getElementById('selectNewCar').value = String(state.newCar);
-
     document.getElementById('optUlgaPowrot').checked = state.ulgaNaPowrot;
-
     document.getElementById('optPit2').checked = state.pit2;
-
     document.getElementById('optPpk').checked = state.ppk;
-
     document.getElementById('optYear').value = String(state.year);
-
     document.getElementById('optKup').value = String(state.kup);
-
     document.getElementById('optAccident').value = state.accidentRate;
-
     syncTabsUI();
-
     syncViewModeUI();
-
   }
-
-
-
   function updateAll(){
-
     try{
-
       saveState();
-
       const opts = {
-
         ulgaNaPowrot: state.ulgaNaPowrot,
-
         pit2: state.pit2,
-
         ppk: state.ppk,
-
         year: state.year,
-
         kup: state.kup,
-
         accidentRate: state.accidentRate
-
       };
-
       const curr = calculateYear(state.currentGross, state.currentCar, opts);
-
       const next = calculateYear(state.newGross, state.newCar, opts);
-
       lastCurr = curr;
-
       lastNext = next;
-
-
-
       const diffGross = state.newGross - state.currentGross;
-
       const badge = document.getElementById('grossDiffBadge');
-
       badge.textContent = fmtInt(diffGross, true) + ' brutto';
-
       badge.className = 'tag-diff tnum' + (diffGross < 0 ? ' neg' : '');
-
-
-
       renderDeltaBanner(curr, next);
-
       renderStackedTimelines(curr, next);
-
       renderComparisonBreakdown(curr, next);
-
       renderMonthlyChart(curr, next);
-
       renderMonthlyTable(curr, next);
-
-
-
       document.querySelectorAll('.month-tile, .chart-month-group, .table-row-click').forEach(function(el){
-
         el.addEventListener('click', function(){
-
           const idx = parseInt(el.getAttribute('data-month'), 10);
-
           if(!Number.isNaN(idx)){
-
             state.viewMode = 'month';
-
             state.selectedMonth = idx;
-
             syncViewModeUI();
-
             updateAll();
-
           }
-
         });
-
       });
-
     }catch(err){
-
       console.error('Błąd obliczeń:', err);
-
     }
-
   }
-
-
-
   function bindEvents(){
-
     document.getElementById('tabEmployee').addEventListener('click', function(){ state.activeTab = 'employee'; syncTabsUI(); updateAll(); });
-
     document.getElementById('tabEmployer').addEventListener('click', function(){ state.activeTab = 'employer'; syncTabsUI(); updateAll(); });
-
     document.getElementById('btnCopySummary').addEventListener('click', copySummary);
-
     document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
-
     document.getElementById('btnToggleAdvanced').addEventListener('click', function(){ document.getElementById('advancedPanel').classList.toggle('hidden'); });
-
-
-
     document.getElementById('btnResetAll').addEventListener('click', function(){
-
       Object.assign(state, DEFAULT_STATE);
-
       try{ window.localStorage.removeItem(STORAGE_KEY); }catch(e){}
-
       syncInputsFromState();
-
       updateAll();
-
       showToast('Przywrócono domyślne wartości na rok 2027.');
-
     });
-
-
-
     document.querySelectorAll('.seg-btn').forEach(function(b){
-
       b.addEventListener('click', function(){
-
         state.viewMode = b.getAttribute('data-viewmode');
-
         syncViewModeUI();
-
         updateAll();
-
       });
-
     });
-
-
-
     document.getElementById('selectedMonthSelect').addEventListener('change', function(e){
-
       state.selectedMonth = parseInt(e.target.value, 10) || 0;
-
       updateAll();
-
     });
-
-
-
     const inCurr = document.getElementById('inputCurrentGross');
-
     inCurr.addEventListener('input', function(e){
-
       state.currentGross = Math.max(0, parseFloat(e.target.value) || 0);
-
       updateAll();
-
     });
-
     document.getElementById('btnResetCurrent').addEventListener('click', function(){
-
       state.currentGross = 18000;
-
       inCurr.value = 18000;
-
       updateAll();
-
     });
-
     document.getElementById('selectCurrentCar').addEventListener('change', function(e){
-
       state.currentCar = parseFloat(e.target.value) || 0;
-
       updateAll();
-
     });
-
-
-
     const inNew = document.getElementById('inputNewGross');
-
     const slNew = document.getElementById('sliderNewGross');
-
     inNew.addEventListener('input', function(e){
-
       const v = Math.max(0, parseFloat(e.target.value) || 0);
-
       state.newGross = v;
-
       slNew.value = Math.min(45000, Math.max(10000, v));
-
       updateAll();
-
     });
-
     slNew.addEventListener('input', function(e){
-
       const v = parseFloat(e.target.value) || 0;
-
       state.newGross = v;
-
       inNew.value = v;
-
       updateAll();
-
     });
-
     document.querySelectorAll('.quick-btn').forEach(function(b){
-
       b.addEventListener('click', function(){
-
         const t = state.currentGross + (parseFloat(b.getAttribute('data-add')) || 0);
-
         state.newGross = t;
-
         inNew.value = t;
-
         slNew.value = Math.min(45000, Math.max(10000, t));
-
         updateAll();
-
       });
-
     });
-
     document.getElementById('selectNewCar').addEventListener('change', function(e){
-
       state.newCar = parseFloat(e.target.value) || 0;
-
       updateAll();
-
     });
-
-
-
     document.getElementById('optUlgaPowrot').addEventListener('change', function(e){ state.ulgaNaPowrot = e.target.checked; updateAll(); });
-
     document.getElementById('optPit2').addEventListener('change', function(e){ state.pit2 = e.target.checked; updateAll(); });
-
     document.getElementById('optPpk').addEventListener('change', function(e){ state.ppk = e.target.checked; updateAll(); });
-
     document.getElementById('optYear').addEventListener('change', function(e){ state.year = parseInt(e.target.value, 10) || 2027; updateAll(); });
-
     document.getElementById('optKup').addEventListener('change', function(e){ state.kup = parseFloat(e.target.value) || 250; updateAll(); });
-
     document.getElementById('optAccident').addEventListener('input', function(e){ state.accidentRate = Math.max(0, parseFloat(e.target.value) || 1.67); updateAll(); });
-
   }
-
-
-
   window.addEventListener('DOMContentLoaded', function(){
-
     loadState();
-
     bindEvents();
-
     syncInputsFromState();
-
     updateAll();
-
   });
-
 })();
-
 </script>
-
 </body>
-
 </html>
